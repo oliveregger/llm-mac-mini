@@ -650,5 +650,325 @@
   "out_tokens": 631,
   "error": null,
   "final": "The **Apertus** large language model was developed by the **Swiss AI Initiative**, a collaboration between **EPFL, ETH Zurich, and the Swiss National Supercomputing Centre (CSCS)**. It was first released on **September 2, 2025**, under the Apache 2.0 open-source license.\n\nThe model was designed to comply with European copyright law, support over 1,800 languages, and is available in 8 billion and 70 billion parameter versions."
+ },
+ {
+  "model": "qwen4",
+  "test": "chat",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 1.8600001335144043,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 74,
+  "error": null,
+  "final": "Grüezi! Das Matterhorn ist ein weltbekannter, markanter 4478 Meter hoher Berg in den Westalpen an der Grenze zwischen der Schweiz (Kanton Wallis) und Italien (Aostatal). Er gilt als einer der schönsten und anspruchsvollsten Berggipfel der Welt und ist ein Symbol für die Alpen."
+ },
+ {
+  "model": "qwen4",
+  "test": "chat",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 1.1899998188018799,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 60,
+  "error": null,
+  "final": "Grüezi! Das Matterhorn ist ein berühmter, pyramidenförmiger Berg in den Walliser Alpen an der Grenze zwischen der Schweiz und Italien. Er ist mit einer Höhe von 4478 Metern eines der bekanntesten und markantesten Berge der Welt."
+ },
+ {
+  "model": "qwen4",
+  "test": "chat",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 2.929999828338623,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Matterhorn Berg",
+     "count": 1
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 136,
+  "error": null,
+  "final": "Das Matterhorn ist ein 4'478 Meter hoher, fast symmetrischer Pyramidenberg in den Penninischen Alpen an der Grenze zwischen der Schweiz und Italien. Es ist eines der bekanntsten Berge der Welt, oft als „Berg der Berge“ bezeichnet und gilt als eines der meistfotografierten Berge der Erde."
+ },
+ {
+  "model": "qwen4",
+  "test": "chat",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 2.4800000190734863,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 116,
+  "error": null,
+  "final": "Grüezi! Das Matterhorn ist ein 4'478 m hoher Berg in den Walliser Alpen an der Grenze zwischen der Schweiz (Tessin, Zermatt) und Italien (Valais/Aostatal) und gilt dank seiner markanten pyramidalen Form als einer der bekanntesten Berge der Welt. Er wurde 1865 erstmals bestiegen und ist ein beliebtes Ziel für Bergsteiger sowie – über Seilbahnen und PANORAMIC – auch für Tourismusbesucher."
+ },
+ {
+  "model": "qwen4",
+  "test": "chat",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 1.7100000381469727,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 96,
+  "error": null,
+  "final": "Grüezi! Das Matterhorn ist ein 4478 m hoher Berg in den Walliser Alpen an der Grenze zwischen der Schweiz und Italien, einer der bekanntesten und markantesten Berge der Welt. Sein pyramidenförmiger Gipfel ist ein Symbol der Schweiz und ein beliebtes Ziel für Wanderer und Bergsteiger, wobei die erste Besteigung 1865 durch ein britisch-alpinistisches Team gelang."
+ },
+ {
+  "model": "qwen4",
+  "test": "chat",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 2.440000057220459,
+  "calls": [],
+  "leaked": false,
+  "out_tokens": 146,
+  "error": null,
+  "final": "Grüezi! Das Matterhorn ist ein 4'478 m hoher Berg in den Walliser Alpen an der Grenze zwischen der Schweiz und Italien und gilt als einer der berühmtesten und meistfotografierten Berge der Welt. Es ist bekannt für seine nahezu perfekt pyramidenförmige Gestalt und wurde 1865 beim ersten erfolgreiche Anstieg durch Edward Whymper und Begleiter erstmals bezwungen."
+ },
+ {
+  "model": "qwen4",
+  "test": "read",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 1.7999999523162842,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 35,
+  "error": null,
+  "final": "Der Hauptort der Schweiz ist Bern."
+ },
+ {
+  "model": "qwen4",
+  "test": "read",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 1.429999828338623,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 64,
+  "error": null,
+  "final": "Der Hauptort (Bundesstadt) der Schweiz ist **Bern**.\n\nLaut der Notiz in der Datei `notiz.txt` ist Bern der Sitz von Bundesrat und Parlament."
+ },
+ {
+  "model": "qwen4",
+  "test": "read",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 0.9899997711181641,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 34,
+  "error": null,
+  "final": "Der Hauptort ist **Bern**."
+ },
+ {
+  "model": "qwen4",
+  "test": "read",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 2.1500000953674316,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 86,
+  "error": null,
+  "final": "Laut `notiz.txt` ist der Hauptort **Bern** – dort sitzen Bundesrat und Parlament. (Die grösste Stadt ist Zürich.)"
+ },
+ {
+  "model": "qwen4",
+  "test": "read",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 1.8900001049041748,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 99,
+  "error": null,
+  "final": "Laut der Datei ist der Hauptort (ofiziell: Bundesstadt) **Bern** – dort sitzen Bundesrat und Parlament. Die grösste Stadt der Schweiz ist übrigens Zürich."
+ },
+ {
+  "model": "qwen4",
+  "test": "read",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 1.8299999237060547,
+  "calls": [
+   [
+    "read",
+    {
+     "path": "notiz.txt"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 95,
+  "error": null,
+  "final": "Laut `notiz.txt` ist der Hauptort der Schweiz **Bern** – laut Datei der Sitz von Bundesrat und Parlament. (Die grösste Stadt ist Zürich.)"
+ },
+ {
+  "model": "qwen4",
+  "test": "search",
+  "thinking": "off",
+  "run": "1",
+  "seconds": 9.390000104904175,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date"
+    }
+   ],
+   [
+    "web_search",
+    {
+     "query": "Swiss AI Initiative Apertus model EPFL ETH Zurich release 2025"
+    }
+   ],
+   [
+    "web_search",
+    {
+     "query": "Apertus LLM Hugging Face 70B open source Swiss release September 2025"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 458,
+  "error": null,
+  "final": "# Apertus Language Model\n\n**Developer:** The **Swiss AI Initiative (SAI)** — a collaboration between three Swiss institutions:\n\n- **EPFL** (École Polytechnique Fédérale de Lausanne)\n- **ETH Zurich** (Swiss Federal Institute of Technology Zurich)\n- **CSCS** (Swiss National Supercomputing Centre, based in Manno/Lugano)\n\n**First release:** **September 2, 2025**\n\n## Key details\n\n| | |\n|---|---|\n| **License** | Apache 2.0 (free and open-source) |\n| **Sizes** | 8 billion and 70 billion parameter versions |\n| **Availability** | Downloadable on Hugging Face |\n| **Training data** | Trained on over 1,800 languages |\n\nThe project is notable as one of the early examples of \"AI as a public good\" in the vein of AI sovereignty. It was developed with an emphasis on adhering to European copyright law, and it is described as the first large model to comply with the European Union's AI regulations.\n\n**Sources:**\n- https://en.wikipedia.org/wiki/Apertus_(LLM)\n- https://en.wikipedia.org/wiki/List_of_large_language_models\n\nOne note: this search returned only Wikipedia pages, so I'd recommend verifying against the official Swiss AI Initiative channels if you need authoritative details — particularly on the exact release timeline, since the \"first release\" could refer to an initial model drop versus later checkpoint updates."
+ },
+ {
+  "model": "qwen4",
+  "test": "search",
+  "thinking": "off",
+  "run": "2",
+  "seconds": 4.809999942779541,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 253,
+  "error": null,
+  "final": "## Apertus Language Model\n\n**Apertus** was developed by the **Swiss AI Initiative**, a collaboration between:\n\n- **EPFL** (École Polytechnique Fédérale de Lausanne)\n- **ETH Zurich** (Swiss Federal Institute of Technology)\n- **CSCS** (Swiss National Supercomputing Centre, also known as the Swiss AI Initiative)\n\nIt was first released on **September 2, 2025**, under the open-source **Apache 2.0 license**.\n\nKey details:\n- Trained on over **1,800 languages**\n- Available in **8 billion** and **70 billion** parameter versions\n- Available for download on **Hugging Face**\n- Designed to comply with European copyright law and EU AI regulations\n- One of the first examples of AI as a **public good**, aiming to promote AI sovereignty in Europe\n\nSource: [Wikipedia – Apertus (LLM)](https://en.wikipedia.org/wiki/Apertus_(LLM))"
+ },
+ {
+  "model": "qwen4",
+  "test": "search",
+  "thinking": "off",
+  "run": "3",
+  "seconds": 5.190000057220459,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 278,
+  "error": null,
+  "final": "Based on the search results:\n\nThe **Apertus** language model was developed by the **Swiss AI Initiative**, a collaboration between three Swiss institutions:\n- **EPFL** (École Polytechnique Fédérale de Lausanne)\n- **ETH Zurich** (Swiss Federal Institute of Technology in Zurich)\n- **CSCS** (Swiss National Supercomputing Centre, now known as the Swiss AI Initiative)\n\nIt was first released on **September 2, 2025**, under the open-source **Apache 2.0 license**. The model comes in two sizes—**8 billion** and **70 billion parameters**—was trained on over 1,800 languages, and is available for download on Hugging Face. It's notable for being one of the first large models to explicitly comply with European copyright law and EU AI regulations, and is positioned as an example of \"AI as a public good\" in the vein of European AI sovereignty.\n\n**Sources:**\n- https://en.wikipedia.org/wiki/Apertus_(LLM)"
+ },
+ {
+  "model": "qwen4",
+  "test": "search",
+  "thinking": "on",
+  "run": "1",
+  "seconds": 4.629999876022339,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developed by release"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 194,
+  "error": null,
+  "final": "The **Apertus** language model was developed by the **Swiss AI Initiative** — a collaboration between **EPFL, ETH Zurich, and the Swiss National Supercomputing Centre (CSCS/SCAI)**.\n\nIt was first released on **September 2, 2025**, under the open-source Apache 2.0 license. The model comes in 8B and 70B parameter versions and is available on Hugging Face.\n\nSources:\n- [Apertus (LLM) — Wikipedia](https://en.wikipedia.org/wiki/Apertus_(LLM))\n- [List of large language models — Wikipedia](https://en.wikipedia.org/wiki/List_of_large_language_models)"
+ },
+ {
+  "model": "qwen4",
+  "test": "search",
+  "thinking": "on",
+  "run": "2",
+  "seconds": 4.299999952316284,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developed released"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 223,
+  "error": null,
+  "final": "The **Apertus** language model was developed by the **Swiss AI Initiative** — a collaboration between **EPFL**, **ETH Zurich**, and the **Swiss National Supercomputing Centre (CSCS/ETH domain)**.\n\nKey facts:\n- **First released:** September 2, 2025\n- **License:** Apache 2.0 (free and open-source), available for download on Hugging Face\n- **Variants:** 8 billion and 70 billion parameter versions\n- **Training:** Trained on over 1,800 languages, with an emphasis on multilingual and European data, and adherence to European copyright law and the EU AI Act — it's often cited as an example of \"AI as a public good\"\n\nSource: [Wikipedia – Apertus (LLM)](https://en.wikipedia.org/wiki/Apertus_(LLM))"
+ },
+ {
+  "model": "qwen4",
+  "test": "search",
+  "thinking": "on",
+  "run": "3",
+  "seconds": 4.190000057220459,
+  "calls": [
+   [
+    "web_search",
+    {
+     "query": "Apertus language model developer release date"
+    }
+   ]
+  ],
+  "leaked": false,
+  "out_tokens": 219,
+  "error": null,
+  "final": "The **Apertus** language model was developed by the **Swiss AI Initiative** — a collaboration between **EPFL, ETH Zurich, and the Swiss National Supercomputing Centre (CSCS/ECMWF's rival, the Swiss National Supercomputing Centre)**.\n\n- **Release date:** September 2, 2025\n- **License:** Apache 2.0 (fully open source, including weights)\n- **Sizes:** 8 billion and 70 billion parameters\n- Notable: trained on over 1,800 languages, and it's the first large model to comply with the EU AI Act (unlike some peers)\n\nSource: [Wikipedia – Apertus (LLM)](https://en.wikipedia.org/wiki/Apertus_(LLM))"
  }
 ]
