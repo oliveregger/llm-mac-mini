@@ -21,7 +21,7 @@ HF_HUB_OFFLINE=1 ~/apertus/.venv/bin/mlx_lm.server \
   --model mlx-community/Qwen3.6-35B-A3B-4bit --host 127.0.0.1 --port 8081
 ```
 
-Wait for `Starting httpd`. Loading takes a few seconds. Leave the pane open; closing it stops the server. Port 8081 is used because 8082 and 8083 are SSH tunnels on this machine.
+Wait for `Starting httpd`. Loading takes a few seconds. Leave the pane open; closing it stops the server. Port 8081 is used because 8082 and 8083 are taken by Docker containers on this machine.
 
 Check it from another pane:
 

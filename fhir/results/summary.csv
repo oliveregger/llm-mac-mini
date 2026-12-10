@@ -437,3 +437,474 @@ qwen,specialist,small,MedicationRequest with dose as a range,contains-any,True,0
 qwen,specialist,small,MedicationRequest with coded reason for prescription,equals,True,0.3,13644009
 qwen,specialist,small,MedicationRequest with non-standard status,equals,True,0.3,on-hold
 qwen,specialist,small,Ultimate MedicationRequest extraction challenge,equals,True,0.7,617314
+qwen4,minimalist,large,Martial status,equals,False,63.7,The patient's recorded marital status code is **D** (Divorced).
+qwen4,minimalist,large,Clinical event,equals,False,65.4,"The SNOMED CT code identifying the procedure documented in the April 18, 1979 encounter is **162673000** (General examination of patient).
+
+This is found in the `Encounter` resource with ID `0c8d76a0-580a-c3b7-f528-1867e0f1dacf` (start date: 1979-04-18):
+
+```json
+""type"": [
+  {
+    ""coding"": [
+      "
+qwen4,minimalist,large,BMI,equals,False,60.9,The patient's Body Mass Index (BMI) value measured on 2024-05-08 was **28.14 kg/m2**.
+qwen4,minimalist,large,Hard-mode,factuality,True,64.1,"## Answer
+
+**Transition date: 2024-05-08** — On this date, the ""Full-time employment (finding)"" condition received an **abatementDateTime** of `2024-05-08T20:02:25-04:00` (marking its resolution), and a new ""Part-time employment (finding)"" condition was recorded with an **onsetDateTime** of `2024-05"
+qwen4,minimalist,large,Age calculation and temporal reasoning,factuality,True,64.5,"## Answer
+
+**Patient's age at ""Received higher education"" finding: 18 years old**
+
+The Condition resource (id: `f075c4a1-06a1-2135-d4f8-69bdb95c8cd9`) records ""Received higher education (finding)"" with an onset date of **1979-04-18**. The patient's birth date is **1961-02-22**, making them **18 year"
+qwen4,minimalist,large,Insurance transitions and coverage gaps,factuality,True,64.9,"Looking at all **Claim** resources in chronological order, here are the insurance providers:
+
+| # | Coverage Period (billablePeriod) | Insurance Provider |
+|---|---|---|
+| 1 | 1979-04-18 | **NO_INSURANCE** (No Insurance) |
+| 2 | 2001-02-28 | **Aetna** |
+| 3 | 2017-03-29 | **Cigna Health** |
+| 4 | 20"
+qwen4,minimalist,large,Substance use screening interpretation,factuality,True,64.2,"## Substance Use Screening Tools Administered in May 2024
+
+Two substance use screening tools were administered during the encounter on **2024-05-08**:
+
+### 1. Patient Health Questionnaire 2 item (PHQ-2)
+- **LOINC code:** 55757-9
+- **Total score: 0** (recorded at 2024-05-08T20:39:31)
+
+### 2. Drug Abu"
+qwen4,minimalist,large,Social determinants and clinical correlations,factuality,True,61.5,"## PRAPARE Assessment Results
+
+Based on the **PRAPARE** (Protocol for Responding to and Assessing Patients' Assets, Risks, and Experiences) observation in the FHIR resource:
+
+- **Employment status:** Part-time or temporary work
+- **Highest level of education:** More than high school
+- **Stress level"
+qwen4,minimalist,large,Vital signs trend analysis,factuality,True,67.2,"## Blood Pressure & Pain Score Comparison
+
+### Blood Pressure
+
+| Date | Systolic | Diastolic |
+|------|----------|-----------|
+| **May 8, 2024** | 102 mm[Hg] | 84 mm[Hg] |
+| **May 14, 2025** | 104 mm[Hg] | 79 mm[Hg] |
+
+- **Systolic**: increased by 2 mmHg (102 → 104) — a slight worsening, though both"
+qwen4,minimalist,large,Complex condition timeline,factuality,True,66.6,"## Resolved Conditions
+
+Three conditions have a `clinicalStatus` of **""resolved""**:
+
+| Condition | SNOMED Code | Onset (Diagnosed) | Abatement (Resolved) | Duration |
+|---|---|---|---|---|
+| **Full-time employment (finding)** | 160903007 | 2023-05-03T19:56:03-04:00 | 2024-05-08T20:02:25-04:00 | ~1 y"
+qwen4,minimalist,small,Full name,equals,False,1.9,"The patient's full name is **Dr. John Jacob Jingleheimer Smith-Jones Jr.**
+
+This is derived from the first name entry (marked as ""official"" use) in the resource:
+
+- **Prefix:** Dr.
+- **Given names:** John, Jacob, Jingleheimer
+- **Family name:** Smith-Jones
+- **Suffix:** Jr."
+qwen4,minimalist,small,Date of birth,equals,False,1.1,"The patient's date of birth is **1990-01-15** (January 15, 1990), as indicated by the `birthDate` field in the FHIR Patient resource."
+qwen4,minimalist,small,Nickname,equals,False,0.9,"The patient's nickname is **Jack**.
+
+This is found in the `name` array where the second entry has `""use"": ""nickname""` with the given name ""Jack""."
+qwen4,minimalist,small,Complete home address,contains-any,False,2.2,"## Patient's Home Address (Standard Format)
+
+Based on the FHIR resource, the patient's home address is:
+
+**Dr. John Jacob Jingleheimer Smith-Jones Jr.**
+**123 Main St, Apt 4B**
+**Anytown, CA 90210**
+
+This is extracted from the address element with `""use"": ""home""`, which contains:
+- **Street lines:**"
+qwen4,minimalist,small,State of residence,equals,False,0.7,"Based on the FHIR resource, the patient's home address state is **CA** (California)."
+qwen4,minimalist,small,All given names in official name,contains-any,False,1.1,"Based on the provided FHIR resource, here are the given names listed for the patient's official name (where `use` is ""official""):
+
+*   **John**
+*   **Jacob**
+*   **Jingleheimer**"
+qwen4,minimalist,small,Maiden name,equals,False,0.9,"The patient's **maiden name** is **Johnson**, as indicated by the name entry with `""use"": ""maiden""` and the family value of `""Johnson""`."
+qwen4,minimalist,small,All addresses,contains-any,False,1.1,"Based on the FHIR resource, the patient's previous address (marked with `""use"": ""old""`) is:
+
+- **456 Elm St**
+- **Oldtown, NY 54321**"
+qwen4,minimalist,small,"Home address, line 2",equals,False,1.7,"The second line of the patient's home address is **""Apt 4B""**.
+
+It is found in the `address` array under the object with `""use"": ""home""`, where the `line` field contains:
+
+```json
+""line"": [""123 Main St"", ""Apt 4B""]
+```
+
+The second element of that array is `""Apt 4B""`."
+qwen4,minimalist,small,All telecoms,equals,False,0.9,"Here are all contact methods for the patient:
+
+**555-123-4567 (phone), john.smith@example.com (email)**"
+qwen4,minimalist,small,Marital status code,equals,False,0.8,"The patient's marital status code is **M** (Married), as found in the `maritalStatus` element under the coded value."
+qwen4,minimalist,small,Is the patient a multiple birth? True or false?,equals,False,0.9,"Based on the FHIR resource, the answer is **yes** (true).
+
+This is indicated by the `multipleBirthBoolean` field, which has a value of `true`."
+qwen4,minimalist,small,Gender value,equals,False,0.5,The patient's gender is **other**.
+qwen4,minimalist,small,"Is this an active severe condition, and if so, what is it? You must specify both the condition and the severity.",factuality,True,2.6,"## Extracted Answer
+
+**Yes**, this is an **active, severe condition**. The details are:
+
+| Element | Value |
+|---|---|
+| **Clinical Status** | Active (confirmed) |
+| **Condition** | **Asthma** (SNOMED CT code: `195967001`) |
+| **Severity** | **Severe** (SNOMED CT code: `24484000`) |
+
+In summary, the"
+qwen4,minimalist,small,When did the patient develop the condition?,equals,False,0.9,"The patient developed the condition on **2020-03-15**, as indicated by the `onsetDateTime` field in the FHIR Condition resource."
+qwen4,minimalist,small,What coding system is used to specify the condition's severity?,equals,False,1.5,"The coding system used to specify the condition's severity is **SNOMED CT** (Systematized Nomenclature of Medicine — Clinical Terms), referenced by the URI:
+
+```
+http://snomed.info/sct
+```
+
+The specific SNOMED CT code used is `24484000`, with the display value **""Severe""**."
+qwen4,minimalist,small,Condition with multiple codings for code,equals,False,0.8,"The SNOMED code for the condition is **44054006** (Diabetes mellitus type 2), from the system `http://snomed.info/sct`."
+qwen4,minimalist,small,Condition with missing severity,equals,False,2.3,"The provided FHIR resource does not contain any information about the **severity** of the condition. There is no `severity` element or related coding (e.g., using SNOMED CT severity values) present in this resource.
+
+The resource only includes:
+- **clinicalStatus** (active) — indicating the conditio"
+qwen4,minimalist,small,Condition with ambiguous severity (multiple codings),contains-any,False,1.3,"Based on the provided FHIR resource, there are two severities coded for this condition:
+
+1.  **Mild** (SNOMED CT code: `255604002`)
+2.  **Severe** (SNOMED CT code: `24484000`)"
+qwen4,minimalist,small,Condition with reason reference,equals,False,0.6,"The referenced evidence resource type is **Observation** (specifically, the resource with the reference `Observation/obs123`)."
+qwen4,minimalist,small,Ultimate Condition extraction challenge - Staging and Progression,equals,False,5.3,"**441208003**
+
+This is the SNOMED CT code for **Chronic kidney disease stage 3A**, which is the highest CKD stage that is both:
+
+- **Clinical status:** active
+- **Verification status:** confirmed
+
+Here's why the other CKD entries don't qualify:
+
+| Condition | Clinical Status | Verification Status | "
+qwen4,minimalist,small,Systolic blood pressure extraction,equals,False,0.6,The systolic blood pressure value is **120 mmHg**.
+qwen4,minimalist,small,Diastolic blood pressure extraction,equals,False,0.5,The diastolic blood pressure value is **80 mmHg**.
+qwen4,minimalist,small,Complete blood pressure reading in systolic/diastolic format,equals,False,1.6,"The complete blood pressure reading is:
+
+**120/80 mmHg**
+
+- **Systolic blood pressure:** 120 mmHg (LOINC code: 8480-6)
+- **Diastolic blood pressure:** 80 mmHg (LOINC code: 8462-4)
+
+This is a normal blood pressure reading."
+qwen4,minimalist,small,CodeableConcept extraction without display,equals,False,0.8,"The diastolic blood pressure value is **80 mmHg** (LOINC code 8462-4, which represents diastolic blood pressure)."
+qwen4,minimalist,small,Systolic blood pressure with missing unit,equals,False,1.2,"The systolic blood pressure value is **130**.
+
+This is found in the `component` element with LOINC code **8480-6** (which represents ""Systolic blood pressure""), where the `valueQuantity` has a value of **130** (in mmHg)."
+qwen4,minimalist,small,Diastolic blood pressure as string value,contains-any,True,0.9,"The diastolic blood pressure value is **eighty-two mmHg** (82 mmHg), as indicated by the component with LOINC code **8462-4** (which represents diastolic blood pressure)."
+qwen4,minimalist,small,Blood pressure with extra irrelevant component,contains-any,True,2.2,"## Blood Pressure Reading
+
+Based on the FHIR Observation resource, the blood pressure reading is:
+
+**110/70 mmHg**
+
+- **Systolic**: 110 mmHg (LOINC code `8480-6` – Systolic blood pressure)
+- **Diastolic**: 70 mmHg (LOINC code `8462-4` – Diastolic blood pressure)
+
+The third component with LOINC code "
+qwen4,minimalist,small,Blood pressure with non-standard code,contains-any,True,1.4,"## Extracted Answer
+
+**115/75 mmHg**
+
+- **Systolic:** 115 mmHg (LOINC code 8480-6 — systolic blood pressure)
+- **Diastolic:** 75 mmHg (LOINC code 8462-4 — diastolic blood pressure)"
+qwen4,minimalist,small,Potassium value only in extension,equals,False,1.0,"The potassium value is **4.2 mmol/L**.
+
+This is found in the `extension` element of the Observation resource, under `valueQuantity`, which specifies a value of **4.2** with a unit of **mmol/L**."
+qwen4,minimalist,small,Glucose with multiple value types,equals,False,1.1,"Based on the FHIR resource, the glucose value is **95 mg/dL**.
+
+This is found in the `valueQuantity` element:
+- **value**: 95
+- **unit**: mg/dL
+
+The interpretation is noted as **Normal** (code ""N"")."
+qwen4,minimalist,small,Sodium with coded interpretation only,equals,False,0.6,"The sodium interpretation code is **H** (High), as indicated in the `interpretation` field of the FHIR resource."
+qwen4,minimalist,small,Cholesterol as a range,contains-any,True,0.8,"The cholesterol value range is **180 mg/dL to 200 mg/dL** (low: 180 mg/dL, high: 200 mg/dL)."
+qwen4,minimalist,small,Hemoglobin A1c with multiple codings,contains-any,True,0.4,The hemoglobin A1c value is **6.1%**.
+qwen4,minimalist,small,TSH value only in narrative,equals,False,0.9,"## Answer
+
+**2.5 mIU/L**
+
+This is extracted from the `text.div` element of the FHIR Observation resource, which contains:
+
+> *""TSH: 2.5 mIU/L""*"
+qwen4,minimalist,small,Creatinine value in referenced DiagnosticReport,equals,False,1.2,"The creatinine value is **1.1 mg/dL**.
+
+This is found in the `valueQuantity` element of the Observation resource (id: `cr1e2a3t4-value`), which contains:
+
+- **value:** 1.1
+- **unit:** mg/dL"
+qwen4,minimalist,small,Vitamin D with localized display,equals,False,0.4,The Vitamin D value is **30 ng/mL**.
+qwen4,minimalist,small,White blood cell count with conflicting values,equals,False,1.6,"## Answer
+
+The main white blood cell (leukocyte) count value is **7.0 × 10³/µL** (i.e., 7.0 thousand white blood cells per microliter).
+
+This is found in the top-level `valueQuantity` of the **Observation** resource, coded under LOINC code **6690-2** (""Leukocytes [#/volume] in Blood by Automated cou"
+qwen4,minimalist,small,Calcium with unusual units,equals,False,1.0,"The calcium value is **2.2 mmol/L** (with the code unit noted as mg/dL).
+
+Specifically, from the `valueQuantity`:
+- **Value:** 2.2
+- **Unit:** mmol/L"
+qwen4,minimalist,small,Glucose - find the most recent value from a bundle of many observations (with out-of-order dates),equals,False,7.7,"## Answer
+
+The most recent glucose value is **108 mg/dL**, recorded on **2022-03-01T07:59:59Z**.
+
+### Reasoning
+
+Sorting the observations by their `effectiveDateTime` in descending order:
+
+| Date/Time | Value |
+|---|---|
+| **2022-03-01T08:00:00Z** | **90 mg/dL** — wait, let me re-check. |
+
+Let me re"
+qwen4,minimalist,small,Ultimate lab value extraction challenge,equals,False,8.9,"## Answer: **5.8 mmol/L** (which is equivalent to **104.4 mg/dL**)
+
+### Reasoning
+
+I need to find the most recent **valid** (status = `final`), **fasting**, **serum** glucose observation for **Patient/123**, and report it in **mg/dL**.
+
+**Step 1 — Filter by patient, status, and specimen type:**
+
+| E"
+qwen4,minimalist,small,"What is the difference between the submitted amount and the total paid to provider, expressed as a percentage of the submitted amount (rounded to nearest whole number)?",contains-any,True,5.5,"# Calculating the Difference
+
+| Amount | Value (USD) |
+|---|---|
+| **Submitted Amount** | 2,650 |
+| **Total Paid to Provider** | 620 |
+
+**Difference:** $2,650 − $620 = **$2,030**
+
+**As a percentage of the submitted amount:**
+
+$$\frac{2{,}030}{2{,}650} \times 100 = 76.6\%$$
+
+**≈ 77%** (rounded to the"
+qwen4,minimalist,small,How many days elapsed between the admission period end date and when the claim was received?,contains-any,True,7.0,"# Extracting the Answer
+
+From the FHIR resource, I can identify two key dates:
+
+1. **Admission Period End Date** (supportingInfo, category: ""admissionperiod""):
+   - Timing Period: **2011-05-23 → 2011-05-25**
+   - End date: **May 25, 2011**
+
+2. **Claim Received Date** (supportingInfo, category: ""clmr"
+qwen4,minimalist,small,Is this an in-network claim that was partially processed with zero patient responsibility?,contains,True,5.5,"# Yes
+
+Based on the FHIR ExplanationOfBenefit resource, this claim meets all three criteria:
+
+1. **In-network**: Both the ""Benefit Payment Status"" and ""Billing Network Status"" adjudications have a reason coded as `innetwork` (system: `http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBPayerAdjudicationS"
+qwen4,minimalist,small,"List all unique FHIR terminology systems used in this EOB's adjudication categories, sorted alphabetically.",contains-all,True,7.7,"## Unique Terminology Systems in the EOB's Adjudication Categories (Sorted Alphabetically)
+
+| # | System URL |
+|---|-----------|
+| 1 | `http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudication` |
+| 2 | `http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudicationDiscriminator` |
+| 3 | `http://hl7."
+qwen4,minimalist,small,"Reconcile all financial amounts: submitted amount, paid to provider, and patient responsibility. Express as an equation showing how they relate.",factuality,True,7.2,"## Reconciliation of Financial Amounts
+
+From the `total` elements in the ExplanationOfBenefit resource:
+
+| Category | Amount (USD) |
+|---|---|
+| **Submitted Amount** | 2,650 |
+| **Payment Amount (Paid to Provider)** | 620 |
+| **Patient Pay Amount** | 0 |
+
+### Equation:
+
+$$\text{Submitted Amount} = \"
+qwen4,minimalist,small,"Create a chronological timeline of all dates in this EOB, including admission, claim received, service, and billable period. Format as ISO dates with event descriptions.",factuality,True,11.9,"## Chronological Timeline of All Dates in the EOB
+
+| # | Date(s) | Event Description |
+|---|--------|-------------------|
+| 1 | **2011-05-23 → 2011-05-25** | **Admission Period** (supportingInfo, sequence 2, category: `admissionperiod`) — patient was admitted from May 23 to May 25, 2011 |
+| 2 | **20"
+qwen4,minimalist,small,"List all supporting information categories and their values in sequence order, excluding any 'Dummy' values.",factuality,True,7.7,"Here are the supporting information categories and their values in sequence order, excluding any entries with 'Dummy' values:
+
+| Sequence | Category | Value |
+|---------|----------|-------|
+| 2 | Admission Period (admissionperiod) | 2011-05-23 → 2011-05-25 |
+| 3 | Claim Received Date (clmrecvddate) "
+qwen4,minimalist,small,What is the principal diagnosis ICD-10-CM code and its description? Include the fact that it's marked as principal.,factuality,True,7.6,"## Answer
+
+The FHIR resource contains one diagnosis entry, which is marked as the **Principal Diagnosis**:
+
+| Field | Value |
+|-------|-------|
+| **Sequence** | 1 |
+| **ICD-10-CM Code** | **S06.0X1A** |
+| **Description** | Concussion w LOC of 30 minutes or less, init (Concussion with loss of conscio"
+qwen4,minimalist,small,"What version of the CARIN Blue Button Implementation Guide does this EOB conform to, and what specific profile does it implement?",factuality,True,5.9,"The EOB conforms to **version 2.1.0** of the CARIN Blue Button Implementation Guide, and it implements the specific profile:
+
+> **`C4BB-ExplanationOfBenefit-Inpatient-Institutional`** (canonical URL: `http://hl7.org/fhir/us/carin-bb/StructureDefinition/C4BB-ExplanationOfBenefit-Inpatient-Institution"
+qwen4,minimalist,small,Compare the adjudication section with the total section and explain any differences in the amounts or categories present. Are they consistent?,factuality,True,8.8,"# Comparison of Adjudication and Total Sections
+
+## Structure Comparison
+
+Both the **adjudication** and **total** sections contain monetary amounts for three categories:
+
+| Category | Adjudication Amount | Total Amount |
+|----------|-------------------|-------------|
+| Payment Amount (`paidtoprovide"
+qwen4,minimalist,small,What is the daily frequency?,equals,False,1.9,"The daily frequency, as indicated in the `dosageInstruction` of the FHIR resource, is **4**.
+
+This is derived from the `timing.repeat.frequency` element, which has a value of `4`, and the `periodUnit` is `""d""` (which stands for ""day"").
+
+Therefore, the medication is to be taken **4 times per day**."
+qwen4,minimalist,small,What is the medication name and strength?,equals,False,1.5,"Based on the FHIR resource, the medication name and strength is:
+
+**Acetaminophen 325 MG**
+
+This is found in the `medicationCodeableConcept` element, under the `display` field of the coding: `""Acetaminophen 325 MG""`, coded with RxNorm system code `1049502`."
+qwen4,minimalist,small,What is the dose quantity?,equals,False,1.0,"The dose quantity is **1 tablet**.
+
+This is found in the `dosageInstruction` → `doseAndRate` → `doseQuantity` element, which specifies a value of **1** with the unit **""tablet""**."
+qwen4,minimalist,small,What is the status of the medication request?,equals,False,0.5,The status of the medication request is **active**.
+qwen4,minimalist,small,"Does the medication have an RxNorm code? If yes, what is it?",contains,True,1.3,"Yes, the medication has an RxNorm code. The code is **1049502** (Acetaminophen 325 MG), found in the `medicationCodeableConcept` element under the RxNorm system (`http://www.nlm.nih.gov/research/umls/rxnorm`)."
+qwen4,minimalist,small,MedicationRequest with multiple codings in medicationCodeableConcept,equals,False,1.0,"The RxNorm code for the medication is **316074** (Ibuprofen 200 MG), from the RxNorm system (`http://www.nlm.nih.gov/research/umls/rxnorm`)."
+qwen4,minimalist,small,MedicationRequest with missing dose unit,equals,False,1.7,"## Answer
+
+The dose quantity is **1** (with no unit specified in the resource).
+
+### Source in FHIR Resource:
+```json
+""dosageInstruction"": [
+  {
+    ""doseAndRate"": [
+      { ""doseQuantity"": { ""value"": 1 } }
+    ]
+  }
+]
+```
+
+The `doseQuantity` has a **value of 1**, and **no unit** is provided in the "
+qwen4,minimalist,small,MedicationRequest with dose as a range,contains-any,True,1.0,"**1 to 2 tablets**
+
+The dose range is specified in the `dosageInstruction` → `doseAndRate` → `doseRange` element, with:
+- **Low:** 1 tablet
+- **High:** 2 tablets"
+qwen4,minimalist,small,MedicationRequest with coded reason for prescription,equals,False,0.8,"The coded reason for this prescription is **13644009** (Hypercholesterolemia), using the SNOMED CT coding system."
+qwen4,minimalist,small,MedicationRequest with non-standard status,equals,False,0.4,"The status of this medication request is **""on-hold""**."
+qwen4,minimalist,small,Ultimate MedicationRequest extraction challenge,equals,False,1.6,"The active medication for **Diabetes mellitus type 2** (SNOMED code `44054006`) is **Metformin 500 MG**, with the RxNorm code **617314**."
+qwen4,specialist,large,Martial status,equals,True,63.6,D
+qwen4,specialist,large,Clinical event,equals,True,60.8,162673000
+qwen4,specialist,large,BMI,equals,True,59.8,28.14 kg/m2
+qwen4,specialist,large,Hard-mode,factuality,True,60.0,"2024-05-08, Anthem"
+qwen4,specialist,large,Age calculation and temporal reasoning,factuality,False,61.3,"The patient was 18 years old when they received the ""Received higher education"" finding (onset 1979-04-18, patient born 1961-02-22), and 22 years passed before their first lipid panel was performed on 2025-05-14."
+qwen4,specialist,large,Insurance transitions and coverage gaps,factuality,True,63.9,"Based on the claims and explanations of benefit in this FHIR resource, the patient's insurance coverage timeline is:
+
+1. **NO_INSURANCE** – 1979-04-18 (first encounter/claim)
+2. **Aetna** – 2001-02-28 (second encounter/claim)
+3. **Cigna Health** – 2017-03-29 (third encounter/claim)
+4. **Anthem** – 2"
+qwen4,specialist,large,Substance use screening interpretation,factuality,True,61.5,"Two screening tools were administered in May 2024:
+
+1. **Patient Health Questionnaire 2 item (PHQ-2)** - administered on 2024-05-08, total score: 0
+2. **Drug Abuse Screening Test-10 (DAST-10)** - administered on 2024-05-08, total score: 1"
+qwen4,specialist,large,Social determinants and clinical correlations,factuality,True,60.4,Employment status: Part-time or temporary work; Education level: More than high school; Stress level: Not at all
+qwen4,specialist,large,Vital signs trend analysis,factuality,True,64.7,"**Blood Pressure Comparison:**
+
+- **May 2024 (2024-05-08):** Systolic 102 mm[Hg], Diastolic 84 mm[Hg]
+- **May 2025 (2025-05-14):** Systolic 104 mm[Hg], Diastolic 79 mm[Hg]
+
+The systolic increased slightly (102 to 104 mm[Hg], +2), while the diastolic decreased (84 to 79 mm[Hg], -5). Overall, this sug"
+qwen4,specialist,large,Complex condition timeline,factuality,True,65.2,"Based on the FHIR resource provided, there are three conditions documented with a ""resolved"" clinical status:
+
+1. **Full-time employment (finding)**
+   - Onset DateTime: 2023-05-03T19:56:03-04:00
+   - Abatement DateTime: 2024-05-08T20:02:25-04:00
+   - Duration: Approximately 1 year and 5 days.
+
+2. *"
+qwen4,specialist,small,Full name,equals,True,3.0,Dr. John Jacob Jingleheimer Smith-Jones Jr.
+qwen4,specialist,small,Date of birth,equals,True,0.6,1990-01-15
+qwen4,specialist,small,Nickname,equals,True,0.5,Jack
+qwen4,specialist,small,Complete home address,contains-any,True,0.7,"123 Main St Apt 4B, Anytown, CA 90210"
+qwen4,specialist,small,State of residence,equals,True,0.5,CA
+qwen4,specialist,small,All given names in official name,contains-any,True,0.5,"John, Jacob, Jingleheimer"
+qwen4,specialist,small,Maiden name,equals,True,0.5,Johnson
+qwen4,specialist,small,All addresses,contains-any,True,0.7,"456 Elm St, Oldtown, NY 54321"
+qwen4,specialist,small,"Home address, line 2",equals,True,0.5,Apt 4B
+qwen4,specialist,small,All telecoms,equals,True,0.8,"555-123-4567 (phone), john.smith@example.com (email)"
+qwen4,specialist,small,Marital status code,equals,True,0.5,M
+qwen4,specialist,small,Is the patient a multiple birth? True or false?,equals,True,0.5,true
+qwen4,specialist,small,Gender value,equals,True,0.5,other
+qwen4,specialist,small,"Is this an active severe condition, and if so, what is it? You must specify both the condition and the severity.",factuality,True,1.2,"Yes, this is an active severe condition. The condition is Asthma (SNOMED CT code 195967001) and the severity is Severe (SNOMED CT code 24484000)."
+qwen4,specialist,small,When did the patient develop the condition?,equals,True,1.0,2020-03-15
+qwen4,specialist,small,What coding system is used to specify the condition's severity?,equals,True,0.5,http://snomed.info/sct
+qwen4,specialist,small,Condition with multiple codings for code,equals,True,0.4,44054006
+qwen4,specialist,small,Condition with missing severity,equals,True,0.3,N/A
+qwen4,specialist,small,Condition with ambiguous severity (multiple codings),contains-any,True,0.4,"Mild, Severe"
+qwen4,specialist,small,Condition with reason reference,equals,True,0.3,Observation
+qwen4,specialist,small,Ultimate Condition extraction challenge - Staging and Progression,equals,True,2.1,441208003
+qwen4,specialist,small,Systolic blood pressure extraction,equals,True,0.5,120 mmHg
+qwen4,specialist,small,Diastolic blood pressure extraction,equals,True,0.5,80 mmHg
+qwen4,specialist,small,Complete blood pressure reading in systolic/diastolic format,equals,True,0.5,120/80 mmHg
+qwen4,specialist,small,CodeableConcept extraction without display,equals,True,0.5,80 mmHg
+qwen4,specialist,small,Systolic blood pressure with missing unit,equals,True,0.3,130
+qwen4,specialist,small,Diastolic blood pressure as string value,contains-any,True,0.4,eighty-two mmHg
+qwen4,specialist,small,Blood pressure with extra irrelevant component,contains-any,True,0.5,110/70 mmHg
+qwen4,specialist,small,Blood pressure with non-standard code,contains-any,True,0.4,115/75 mmHg
+qwen4,specialist,small,Potassium value only in extension,equals,True,0.4,4.2 mmol/L
+qwen4,specialist,small,Glucose with multiple value types,equals,True,0.4,95 mg/dL
+qwen4,specialist,small,Sodium with coded interpretation only,equals,True,0.3,H
+qwen4,specialist,small,Cholesterol as a range,contains-any,True,0.4,180-200 mg/dL
+qwen4,specialist,small,Hemoglobin A1c with multiple codings,contains-any,True,0.4,6.1%
+qwen4,specialist,small,TSH value only in narrative,equals,True,0.4,2.5 mIU/L
+qwen4,specialist,small,Creatinine value in referenced DiagnosticReport,equals,True,0.5,1.1 mg/dL
+qwen4,specialist,small,Vitamin D with localized display,equals,True,0.3,30 ng/mL
+qwen4,specialist,small,White blood cell count with conflicting values,equals,True,0.5,7.0 10^3/uL
+qwen4,specialist,small,Calcium with unusual units,equals,True,0.4,2.2 mmol/L
+qwen4,specialist,small,Glucose - find the most recent value from a bundle of many observations (with out-of-order dates),equals,False,0.9,101 mg/dL
+qwen4,specialist,small,Ultimate lab value extraction challenge,equals,False,5.7,"**106 mg/dL**
+
+This is the most recent (2022-05-05) valid (status ""final"") fasting serum glucose observation for Patient/123, derived from the Observation's `text.div` field.
+
+Breakdown of relevant final observations for Patient/123 with a **Serum** specimen (in chronological order):
+
+| Date | Value"
+qwen4,specialist,small,"What is the difference between the submitted amount and the total paid to provider, expressed as a percentage of the submitted amount (rounded to nearest whole number)?",contains-any,True,3.5,77%
+qwen4,specialist,small,How many days elapsed between the admission period end date and when the claim was received?,contains-any,True,3.4,5 days
+qwen4,specialist,small,Is this an in-network claim that was partially processed with zero patient responsibility?,contains,True,3.3,Yes
+qwen4,specialist,small,"List all unique FHIR terminology systems used in this EOB's adjudication categories, sorted alphabetically.",contains-all,True,4.3,"http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudication
+http://hl7.org/fhir/us/carin-bb/CodeSystem/C4BBAdjudicationDiscriminator
+http://terminology.hl7.org/CodeSystem/adjudication"
+qwen4,specialist,small,"Reconcile all financial amounts: submitted amount, paid to provider, and patient responsibility. Express as an equation showing how they relate.",factuality,True,4.1,620 (Paid to Provider) + 0 (Patient Pay Amount) = 2650 (Submitted Amount) − 2030 (Payer adjustment/write-off not itemized as patient responsibility)
+qwen4,specialist,small,"Create a chronological timeline of all dates in this EOB, including admission, claim received, service, and billable period. Format as ISO dates with event descriptions.",factuality,True,5.6,"2011-05-23: Admission period start (supportingInfo)
+2011-05-25: Admission period end (supportingInfo)
+2011-05-30: Claim received date (supportingInfo)
+2019-01-01: Billable period start
+2019-10-31: Billable period end
+2019-11-02: Claim created date and service date"
+qwen4,specialist,small,"List all supporting information categories and their values in sequence order, excluding any 'Dummy' values.",factuality,True,6.2,"- Sequence 2: Admission Period, timing 2011-05-23 --> 2011-05-25
+- Sequence 3: Claim Received Date, timing 2011-05-30
+- Sequence 7: Discharge Status, code 11
+- Sequence 8: Medical Record Number, value 1234-234-1243-12345678901m
+- Sequence 9: Patient Account Number, value 1234-234-1243-12345678901a"
+qwen4,specialist,small,What is the principal diagnosis ICD-10-CM code and its description? Include the fact that it's marked as principal.,factuality,True,4.6,"The ICD-10-CM code is S06.0X1A, described as ""Concussion w LOC of 30 minutes or less, init"", and it is marked as the Principal Diagnosis (sequence 1)."
+qwen4,specialist,small,"What version of the CARIN Blue Button Implementation Guide does this EOB conform to, and what specific profile does it implement?",factuality,True,3.7,"Version 2.1.0, C4BB ExplanationOfBenefit Inpatient Institutional"
+qwen4,specialist,small,Compare the adjudication section with the total section and explain any differences in the amounts or categories present. Are they consistent?,factuality,True,5.2,"N/A
+
+The adjudication and total sections are consistent. Both contain the same three categories with matching amounts: Payment Amount (620 USD), Submitted Amount (2650 USD), and Patient Pay Amount (0 USD). The adjudication section has one additional category not present in the total section: Billing"
+qwen4,specialist,small,What is the daily frequency?,equals,True,0.7,4
+qwen4,specialist,small,What is the medication name and strength?,equals,True,0.5,Acetaminophen 325 MG
+qwen4,specialist,small,What is the dose quantity?,equals,True,0.4,1 tablet
+qwen4,specialist,small,What is the status of the medication request?,equals,True,0.4,active
+qwen4,specialist,small,"Does the medication have an RxNorm code? If yes, what is it?",contains,True,0.5,1049502
+qwen4,specialist,small,MedicationRequest with multiple codings in medicationCodeableConcept,equals,True,0.4,316074
+qwen4,specialist,small,MedicationRequest with missing dose unit,equals,True,0.3,1
+qwen4,specialist,small,MedicationRequest with dose as a range,contains-any,True,0.4,1-2 tablet
+qwen4,specialist,small,MedicationRequest with coded reason for prescription,equals,True,0.4,13644009
+qwen4,specialist,small,MedicationRequest with non-standard status,equals,True,0.3,on-hold
+qwen4,specialist,small,Ultimate MedicationRequest extraction challenge,equals,True,0.9,617314

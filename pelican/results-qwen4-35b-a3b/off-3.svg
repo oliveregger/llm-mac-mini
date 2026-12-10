@@ -1,0 +1,173 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" width="500" height="500">
+  <!-- Background -->
+  <rect width="500" height="500" fill="#87CEEB" rx="10"/>
+  <!-- Ground -->
+  <rect x="0" y="400" width="500" height="100" fill="#7CB342" rx="5"/>
+  <ellipse cx="250" cy="400" rx="260" ry="15" fill="#6BA334"/>
+
+  <!-- Sun -->
+  <circle cx="420" cy="70" r="40" fill="#FFD54F"/>
+  <circle cx="420" cy="70" r="32" fill="#FFEB3B"/>
+
+  <!-- Clouds -->
+  <ellipse cx="100" cy="60" rx="45" ry="20" fill="white" opacity="0.8"/>
+  <ellipse cx="130" cy="50" rx="35" ry="18" fill="white" opacity="0.8"/>
+  <ellipse cx="70" cy="55" rx="30" ry="15" fill="white" opacity="0.8"/>
+  <ellipse cx="300" cy="90" rx="40" ry="16" fill="white" opacity="0.7"/>
+  <ellipse cx="325" cy="82" rx="30" ry="14" fill="white" opacity="0.7"/>
+
+  <!-- === BICYCLE === -->
+  <!-- Back wheel -->
+  <circle cx="165" cy="380" r="42" fill="none" stroke="#333" stroke-width="5"/>
+  <circle cx="165" cy="380" r="5" fill="#666"/>
+  <!-- Back wheel spokes -->
+  <line x1="165" y1="340" x2="165" y2="420" stroke="#555" stroke-width="1.5"/>
+  <line x1="125" y1="380" x2="205" y2="380" stroke="#555" stroke-width="1.5"/>
+  <line x1="137" y1="352" x2="193" y2="408" stroke="#555" stroke-width="1.5"/>
+  <line x1="193" y1="352" x2="137" y2="408" stroke="#555" stroke-width="1.5"/>
+
+  <!-- Front wheel -->
+  <circle cx="340" cy="380" r="42" fill="none" stroke="#333" stroke-width="5"/>
+  <circle cx="340" cy="380" r="5" fill="#666"/>
+  <!-- Front wheel spokes -->
+  <line x1="340" y1="340" x2="340" y2="420" stroke="#555" stroke-width="1.5"/>
+  <line x1="300" y1="380" x2="380" y2="380" stroke="#555" stroke-width="1.5"/>
+  <line x1="312" y1="352" x2="368" y2="408" stroke="#555" stroke-width="1.5"/>
+  <line x1="368" y1="352" x2="312" y2="408" stroke="#555" stroke-width="1.5"/>
+
+  <!-- Bicycle frame -->
+  <!-- Main triangle frame -->
+  <polygon points="215,340 270,380 250,320" fill="none" stroke="#E53935" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Top tube -->
+  <line x1="250" y1="320" x2="295" y2="340" stroke="#E53935" stroke-width="4"/>
+  <!-- Down tube -->
+  <line x1="250" y1="320" x2="270" y2="380" stroke="#E53935" stroke-width="4"/>
+  <!-- Chain stay -->
+  <line x1="270" y1="380" x2="215" y2="340" stroke="#E53935" stroke-width="3"/>
+  <!-- Seat stay -->
+  <line x1="270" y1="380" x2="250" y2="320" stroke="#E53935" stroke-width="3"/>
+  <!-- Seat tube -->
+  <line x1="250" y1="320" x2="240" y2="380" stroke="#E53935" stroke-width="4"/>
+  <!-- Head tube / fork -->
+  <line x1="295" y1="340" x2="340" y2="380" stroke="#E53935" stroke-width="4"/>
+  <!-- Chain stay to rear axle -->
+  <line x1="240" y1="380" x2="165" y2="380" stroke="#E53935" stroke-width="3"/>
+  <!-- Seat stay to rear axle -->
+  <line x1="250" y1="320" x2="165" y2="380" stroke="#E53935" stroke-width="3"/>
+
+  <!-- Handlebars -->
+  <line x1="295" y1="340" x2="300" y2="325" stroke="#333" stroke-width="3"/>
+  <line x1="290" y1="322" x2="310" y2="322" stroke="#333" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Seat -->
+  <ellipse cx="230" cy="315" rx="18" ry="7" fill="#333"/>
+
+  <!-- Pedals -->
+  <circle cx="240" cy="380" r="3" fill="#666"/>
+  <!-- Pedal cranks -->
+  <line x1="240" y1="380" x2="225" y2="395" stroke="#666" stroke-width="3"/>
+  <rect x="218" y="393" width="14" height="5" rx="2" fill="#888"/>
+  <line x1="240" y1="380" x2="255" y2="365" stroke="#666" stroke-width="3"/>
+  <rect x="248" y="362" width="14" height="5" rx="2" fill="#888"/>
+
+  <!-- Chain (simplified) -->
+  <path d="M240,383 Q250,390 270,383" fill="none" stroke="#555" stroke-width="2"/>
+  <path d="M240,377 Q220,385 165,383" fill="none" stroke="#555" stroke-width="1.5"/>
+
+  <!-- === PELICAN === -->
+  <!-- Pelican body (torso) -->
+  <ellipse cx="240" cy="275" rx="45" ry="38" fill="#F5F0E0"/>
+  <ellipse cx="240" cy="278" rx="42" ry="35" fill="white"/>
+
+  <!-- Pelican belly (slightly off-white) -->
+  <ellipse cx="238" cy="285" rx="32" ry="25" fill="#FFF8E1"/>
+
+  <!-- Wing (left, visible) -->
+  <path d="M210,260 Q185,275 195,300 Q205,310 220,295" fill="#E8E0D0" stroke="#CCC" stroke-width="1"/>
+  <!-- Wing feather details -->
+  <path d="M205,270 Q195,280 200,292" fill="none" stroke="#CCC" stroke-width="1"/>
+  <path d="M210,268 Q200,280 205,295" fill="none" stroke="#CCC" stroke-width="1"/>
+
+  <!-- Tail feathers -->
+  <path d="M195,290 L175,310 L185,295 L178,312 L188,298 L182,315 L192,300 Z" fill="#E0D8C8"/>
+
+  <!-- Pelican neck -->
+  <path d="M255,260 Q265,235 260,210 Q258,195 255,185" fill="none" stroke="white" stroke-width="18" stroke-linecap="round"/>
+  <path d="M255,260 Q265,235 260,210 Q258,195 255,185" fill="none" stroke="#F5F0E0" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Pelican head -->
+  <ellipse cx="258" cy="178" rx="22" ry="20" fill="white"/>
+  <ellipse cx="258" cy="178" rx="20" ry="18" fill="#FEFEFE"/>
+
+  <!-- Pelican eye -->
+  <ellipse cx="268" cy="173" rx="6" ry="7" fill="white"/>
+  <circle cx="269" cy="173" r="4" fill="#333"/>
+  <circle cx="270" cy="172" r="1.5" fill="white"/>
+
+  <!-- Eyebrow (determined expression) -->
+  <path d="M263,166 Q268,163 275,166" fill="none" stroke="#999" stroke-width="2"/>
+
+  <!-- Pelican pouch/beak -->
+  <!-- Upper beak -->
+  <path d="M275,178 L330,172 L340,175 L330,178 L275,182 Z" fill="#F4A520"/>
+  <path d="M275,178 L330,172 L340,175" fill="none" stroke="#D4891A" stroke-width="1"/>
+
+  <!-- Lower beak with pouch -->
+  <path d="M275,182 L330,178 L340,175 L335,182 Q310,210 275,190 Z" fill="#E89418"/>
+
+  <!-- Pelican pouch (throat) -->
+  <path d="M275,185 Q290,215 275,195" fill="#F4A520" opacity="0.6"/>
+  <path d="M270,185 Q280,210 270,192" fill="#E89418" opacity="0.5"/>
+
+  <!-- Beak hook at tip -->
+  <path d="M338,174 Q342,176 340,178" fill="none" stroke="#D4891A" stroke-width="2"/>
+
+  <!-- Pelican legs -->
+  <!-- Left leg (to lower pedal) -->
+  <path d="M230,305 Q225,340 222,395" fill="none" stroke="#F4A520" stroke-width="4"/>
+  <!-- Left foot on pedal -->
+  <path d="M218,393 L228,393 L230,398 L215,398 Z" fill="#E89418"/>
+
+  <!-- Right leg (to upper pedal) -->
+  <path d="M250,305 Q255,340 252,365" fill="none" stroke="#F4A520" stroke-width="4"/>
+  <!-- Right foot on pedal -->
+  <path d="M248,362 L258,362 L260,367 L245,367 Z" fill="#E89418"/>
+
+  <!-- Webbed feet details -->
+  <path d="M215,396 L212,400 M220,396 L218,401 M225,396 L224,400" fill="none" stroke="#D4891A" stroke-width="1"/>
+
+  <!-- Pelican arms/wings gripping handlebars -->
+  <path d="M260,265 Q280,290 295,322" fill="none" stroke="#E8E0D0" stroke-width="5"/>
+  <path d="M265,262 Q285,285 300,322" fill="none" stroke="#DDD5C5" stroke-width="4"/>
+
+  <!-- Wing feather on arm -->
+  <path d="M270,270 Q280,290 295,318" fill="none" stroke="#CCC" stroke-width="1"/>
+
+  <!-- Helmet (safety first!) -->
+  <path d="M238,165 Q258,148 278,165" fill="#E53935"/>
+  <path d="M238,165 Q258,150 278,165" fill="#C62828"/>
+  <ellipse cx="258" cy="166" rx="22" ry="8" fill="#E53935"/>
+  <!-- Helmet stripe -->
+  <path d="M242,160 Q258,152 274,160" fill="none" stroke="white" stroke-width="2"/>
+  <!-- Helmet visor -->
+  <path d="M248,168 L245,172 L270,172 L268,168" fill="#B71C1C" opacity="0.5"/>
+
+  <!-- Motion lines -->
+  <line x1="120" y1="350" x2="90" y2="350" stroke="#555" stroke-width="2" opacity="0.4"/>
+  <line x1="125" y1="365" x2="85" y2="365" stroke="#555" stroke-width="2" opacity="0.3"/>
+  <line x1="120" y1="380" x2="80" y2="380" stroke="#555" stroke-width="2" opacity="0.4"/>
+  <line x1="125" y1="395" x2="90" y2="395" stroke="#555" stroke-width="2" opacity="0.3"/>
+
+  <!-- Speed lines -->
+  <line x1="130" y1="250" x2="100" y2="255" stroke="#888" stroke-width="1.5" opacity="0.3"/>
+  <line x1="135" y1="270" x2="95" y2="272" stroke="#888" stroke-width="1.5" opacity="0.3"/>
+  <line x1="130" y1="290" x2="95" y2="288" stroke="#888" stroke-width="1.5" opacity="0.3"/>
+
+  <!-- Bell on handlebar -->
+  <circle cx="298" cy="320" r="5" fill="#FFD700"/>
+  <circle cx="298" cy="320" r="3" fill="#FFC107"/>
+  <circle cx="298" cy="318" r="1" fill="#FFF"/>
+
+  <!-- "Honk honk" text -->
+  <text x="310" y="310" font-family="Arial, sans-serif" font-size="11" fill="#555" font-style="italic" opacity="0.7">honk honk!</text>
+</svg>

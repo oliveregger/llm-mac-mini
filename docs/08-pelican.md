@@ -1,6 +1,6 @@
 # 08 Pelican on a bicycle
 
-Status: **done on 2026-11-26**, including follow-ups with temperature 0.2, Qwen3 8B, and the larger Qwen3.6 35B-A3B and Qwen3.8 27B with memory measurements. Gallery: [pelican/gallery.html](../pelican/gallery.html).
+Status: **done on 2026-11-26**, including follow-ups with temperature 0.2, Qwen3 8B, and the larger Qwen3.6 35B-A3B and Qwen3.8 27B with memory measurements. Qwen4 35B-A3B added on 2026-12-10. Gallery: [pelican/gallery.html](../pelican/gallery.html).
 
 Simon Willison's informal test: `Generate an SVG of a pelican riding a bicycle`. Nine runs against the local server, three per thinking level, temperature 0.8, top_p 0.9, seeds 1001 to 1003.
 
@@ -78,7 +78,30 @@ Measured with [`pelican/memwatch.sh`](../pelican/memwatch.sh), which samples the
 - Free system memory never fell below 21% and swap stayed unused. Both models fit next to Apertus without stopping it.
 - The Qwen3.6 numbers come from a rerun of off-1 and deep-1 on a fresh server. With the same seeds both reproduced the original SVGs byte for byte.
 
-Port 8082 is taken by an SSH tunnel on this machine; the batch script checks the port and refuses to start on a busy one.
+Port 8082 is taken by a Docker container on this machine; the batch script checks the port and refuses to start on a busy one.
+
+## Follow-up: Qwen4 35B-A3B
+
+Tested 2026-12-10 with `mlx-community/Qwen4-35B-A3B-4bit-text` (text only, 31 GB), the successor of Qwen3.6 35B-A3B, released 2026-12-03. Run by [`pelican/run-qwen4.sh`](../pelican/run-qwen4.sh) on port 8086.
+
+- **mlx-lm does not support Qwen4 in a release yet.** The run used the open pull request [ml-explore/mlx-lm#2140](https://github.com/ml-explore/mlx-lm/pull/2140) at commit `7b35ab5` with MLX 0.32.5, in its own venv `~/apertus/.venv-qwen4`, so the Apertus venv is unchanged.
+- **Levels:** Qwen4's `reasoning_effort` is `off`, `low`, `high` (the default) or `xhigh`.
+- **Sampling** follows the model card: thinking runs temperature 1.0, top_p 0.95, top_k 20; non-thinking runs 0.7, 0.8, top_k 20, presence_penalty 1.5.
+- **Token limit:** 32,768, twice that of the other Qwen runs, to give xhigh room.
+- **Apertus and Qwen3.6 were stopped** for this run, so Qwen4 was the only model loaded.
+
+| Level | Avg time | Avg tokens | SVG produced | Valid SVG | Tokens/s |
+|---|---:|---:|---:|---:|---:|
+| off | 67 s | 4,140 | 3 of 3 | 3 of 3 | 62 |
+| low | 70 s | 4,572 | 3 of 3 | 3 of 3 | 66 |
+| high | 163 s | 10,498 | 3 of 3 | 3 of 3 | 64 |
+| xhigh | 506 s | 31,795 | 1 of 3 | 1 of 3 | 63 |
+
+- **Every finished run draws a pelican riding a bicycle**, and the drawings are more detailed than Qwen3.6's: a diamond frame with spokes, chain and pedals, legs on the pedals, a wing on the handlebars from low upwards, and extras such as a helmet, a fish in the pouch or motion lines.
+- **Thinking off is already good.** Higher effort mainly improves the pose: at high and xhigh the wing reaches the handlebars and the feet meet the pedals in every drawing.
+- **xhigh ran out of tokens in 2 of 3 runs**, even at 32,768. The one that finished used 29,850 tokens and is not clearly better than the high runs, which take a third of the time.
+- **Qwen4 writes much more than Qwen3.6**: 4,140 tokens without thinking against 1,647. At 63 tokens/s against 86, a drawing without thinking takes 67 s instead of 19 s.
+- **Memory:** 31.7 GB loaded, 34.1 GB peak over the batch (server started with `--prompt-cache-size 1`). Free system memory never fell below 32%. The size comes from a 20B n-gram embedding table next to the 35B weights; it does not fit next to both Apertus and Qwen3.6 in 64 GB.
 
 ## Fixed seed in mlx-vlm
 
@@ -97,6 +120,6 @@ cd pelican
 python3 gallery.py                           # builds gallery.html from all three folders
 ```
 
-The Qwen weights are kept in the Hugging Face cache so the comparison servers start without a new download: Qwen3-8B 8.1 GB, Qwen3.6-35B-A3B-4bit 19 GB, Qwen3.8-27B-8bit 28 GB.
+The Qwen weights are kept in the Hugging Face cache so the comparison servers start without a new download: Qwen3-8B 8.1 GB, Qwen3.6-35B-A3B-4bit 19 GB, Qwen3.8-27B-8bit 28 GB, Qwen4-35B-A3B-4bit-text 31 GB.
 
-The larger models: `./run-qwen-big.sh` (set `PORT` if 8081 is busy).
+The larger models: `./run-qwen-big.sh` (set `PORT` if 8081 is busy). Qwen4: `./run-qwen4.sh`.

@@ -5,7 +5,9 @@
 
 --profile qwen uses Qwen's recommended sampling instead of --temp/--top-p: thinking runs
 temperature 0.6, top_p 0.95, top_k 20; non-thinking runs 0.7, 0.8, top_k 20, presence_penalty 1.5.
-Levels low/medium/xhigh turn thinking on and pass reasoning_effort to the chat template (Qwen3.8).
+--profile qwen4 is the same with temperature 1.0 for thinking runs, as the Qwen4 model card recommends.
+Levels low/medium/high/xhigh turn thinking on and pass reasoning_effort to the chat template
+(Qwen3.8: low, medium, xhigh; Qwen4: low, high, xhigh).
 """
 import argparse, json, re, time, urllib.request, pathlib
 
@@ -19,6 +21,7 @@ LEVELS = {
     "deep": dict(thinking=True,  system=DEEP),
     "low":    dict(thinking=True, system=None, effort="low"),
     "medium": dict(thinking=True, system=None, effort="medium"),
+    "high":   dict(thinking=True, system=None, effort="high"),
     "xhigh":  dict(thinking=True, system=None, effort="xhigh"),
 }
 
@@ -30,7 +33,7 @@ ap.add_argument("--out", default="results")
 ap.add_argument("--url", default="http://127.0.0.1:8080/v1/chat/completions")
 ap.add_argument("--model", default="m1rkocasu/Apertus-v1.5-8B-MLX-8bit")
 ap.add_argument("--levels", default="off,on,deep")
-ap.add_argument("--profile", choices=["fixed", "qwen"], default="fixed")
+ap.add_argument("--profile", choices=["fixed", "qwen", "qwen4"], default="fixed")
 ap.add_argument("--max-tokens", type=int, default=8192)
 a = ap.parse_args()
 
@@ -39,8 +42,8 @@ OUT.mkdir(exist_ok=True)
 
 for level in a.levels.split(","):
     cfg = LEVELS[level]
-    if a.profile == "qwen":
-        sampling = ({"temperature": 0.6, "top_p": 0.95, "top_k": 20} if cfg["thinking"] else
+    if a.profile in ("qwen", "qwen4"):
+        sampling = ({"temperature": 1.0 if a.profile == "qwen4" else 0.6, "top_p": 0.95, "top_k": 20} if cfg["thinking"] else
                     {"temperature": 0.7, "top_p": 0.8, "top_k": 20, "presence_penalty": 1.5})
     else:
         sampling = {"temperature": a.temp, "top_p": a.top_p}

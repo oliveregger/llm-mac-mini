@@ -1,5 +1,6 @@
 #!/bin/zsh
-# Flexpa LLM FHIR eval (v1 extraction) against the local Apertus (:8080) and Qwen (:8081) servers.
+# Flexpa LLM FHIR eval (v1 extraction) against the local Apertus (:8080), Qwen3.6 (:8081) and Qwen4 (:8086) servers.
+#   MODELS="qwen4" ./run.sh   only these models (default: qwen apertus)
 #   ./run.sh            needs the clone in $EVAL (see docs/11-fhir-eval.md) with OPENAI_API_KEY in its .env
 # One model and one request at a time. Small cases first, then the 10 large-record cases.
 # Server memory is sampled into results/<server>-memory.csv. If system free memory falls below
@@ -12,7 +13,10 @@ MIN_FREE=${MIN_FREE:-15}
 OUT=results; mkdir -p $OUT; RES=$PWD/$OUT
 export REQUEST_TIMEOUT_MS=1800000 PROMPTFOO_DISABLE_TELEMETRY=1
 
-for p in 8080 8081; do
+MODELS=(${=MODELS:-qwen apertus})   # MODELS="qwen4" runs only Qwen4
+typeset -A PORT=(apertus 8080 qwen 8081 qwen4 8086) FILTER=(apertus apertus qwen qwen3 qwen4 qwen4)
+for m in $MODELS; do
+  p=$PORT[$m]
   pid=$(lsof -tiTCP:$p -sTCP:LISTEN) || { echo "no server on $p"; exit 1; }
   INTERVAL=5 ../pelican/memwatch.sh $pid $OUT/server-$p-memory.csv &
 done
@@ -33,14 +37,14 @@ run() {  # config provider-regex name
   grep -E "Successes|Failures|Errors|Pass Rate|Duration" $OUT/$3.log | tr '\n' ' '; echo
 }
 
-for model in qwen apertus; do
+for model in $MODELS; do
   for prompt in specialist minimalist; do
-    run config-$prompt-local-small $model $model-$prompt-small
+    run config-$prompt-local-small $FILTER[$model] $model-$prompt-small
   done
 done
-for model in qwen apertus; do
+for model in $MODELS; do
   for prompt in specialist minimalist; do
-    run config-$prompt-local-large $model $model-$prompt-large
+    run config-$prompt-local-large $FILTER[$model] $model-$prompt-large
   done
 done
 echo "== done $(date +%T)"

@@ -1,0 +1,39 @@
+# Local models for the zero-shot generation suite. Same sampling as the extraction run (thinking off).
+# The markdown transform strips ```json fences, as Flexpa does for its Claude 4 models.
+- label: apertus-1.5-8b
+  id: openai:chat:m1rkocasu/Apertus-v1.5-8B-MLX-8bit
+  transform: file://./markdown-transformer.js
+  config:
+    apiBaseUrl: http://127.0.0.1:8080/v1
+    apiKey: local
+    temperature: 0.8
+    top_p: 0.9
+    max_tokens: 8192
+    passthrough:
+      chat_template_kwargs: { enable_thinking: false }
+- label: qwen3.6-35b-a3b
+  id: openai:chat:mlx-community/Qwen3.6-35B-A3B-4bit
+  transform: file://./markdown-transformer.js
+  config:
+    apiBaseUrl: http://127.0.0.1:8081/v1
+    apiKey: local
+    temperature: 0.7
+    top_p: 0.8
+    max_tokens: 8192
+    passthrough:
+      top_k: 20
+      presence_penalty: 1.5
+      chat_template_kwargs: { enable_thinking: false }
+- label: qwen4-35b-a3b
+  id: openai:chat:mlx-community/Qwen4-35B-A3B-4bit-text
+  transform: file://./markdown-transformer.js
+  config:
+    apiBaseUrl: http://127.0.0.1:8086/v1
+    apiKey: local
+    temperature: 0.7
+    top_p: 0.8
+    max_tokens: 8192
+    passthrough:
+      top_k: 20
+      presence_penalty: 1.5
+      chat_template_kwargs: { enable_thinking: false }

@@ -6,7 +6,7 @@ Qwen3.6 35B-A3B (4-bit) is added to Pi as a second provider, next to Apertus. It
 
 ## Setup
 
-1. Start the server on port 8081 (8082 and 8083 are SSH tunnels on this machine):
+1. Start the server on port 8081 (8082 and 8083 are taken by Docker containers on this machine):
 
    ```sh
    HF_HUB_OFFLINE=1 ~/apertus/.venv/bin/mlx_lm.server \

@@ -18,6 +18,11 @@ EXPERIMENTS = [
      "The newest dense Qwen model that fits (mlx-community/Qwen3.8-27B-8bit), about 9.5 tokens/s. "
      "Its chat template has a reasoning_effort setting, so the levels here are off, low, medium and xhigh "
      "(the default). Same sampling as Qwen3.6. Limit 16,384 tokens."),
+    ("results-qwen4-35b-a3b", "qwen4", "Qwen4 35B-A3B, 4-bit",
+     "The successor of Qwen3.6 35B-A3B (mlx-community/Qwen4-35B-A3B-4bit-text, text only), released "
+     "2026-12-03: 3B active parameters per token plus a 20B n-gram embedding table. Reasoning effort is "
+     "off, low, high (the default) or xhigh. Thinking runs use temperature 1.0, top_p 0.95, top_k 20; "
+     "non-thinking runs 0.7, 0.8, top_k 20, presence_penalty 1.5. Limit 32,768 tokens."),
 ]
 LEVELS = [
     ("off", "Thinking off"),
@@ -25,6 +30,7 @@ LEVELS = [
     ("deep", "Thinking on, asked to plan"),
     ("low", "Reasoning effort low"),
     ("medium", "Reasoning effort medium"),
+    ("high", "Reasoning effort high"),
     ("xhigh", "Reasoning effort xhigh"),
 ]
 
