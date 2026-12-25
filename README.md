@@ -56,6 +56,7 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 | 4e | Tutorial and video: coding with Pi and Qwen3.6 in herdr | [10-tutorial-pi-qwen](docs/10-tutorial-pi-qwen.md) | done |
 | 4f | Flexpa LLM FHIR eval (extraction): Apertus vs Qwen3.6 | [11-fhir-eval](docs/11-fhir-eval.md) | done |
 | 4g | Pi in a Docker container, with herdr status through a relay | [12-pi-sandbox](docs/12-pi-sandbox.md) | done |
+| 4h | Web demo page for Apertus, Qwen4 and Muse; tailnet access; start at login | [13-web-demo](docs/13-web-demo.md) | done, reboot test open |
 | 5 | Measure tokens/s and memory, record results | [04-benchmarks](docs/04-benchmarks.md) | first numbers only |
 | 6 | Optional: GGUF route with llama.cpp or Ollama | [05-gguf-llama-cpp-ollama](docs/05-gguf-llama-cpp-ollama.md) | planned |
 | 7 | Optional: Apertus 1.5 70B, self-quantized to 4-bit | [06-apertus-70b](docs/06-apertus-70b.md) | planned |

@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Local models on the Mac mini</title>
+<style>
+  :root {
+    --bg: #f6f5f1; --panel: #ffffff; --ink: #1c1b19; --muted: #6b6860; --line: #dfdcd3;
+    --accent: #c8102e; --accent-ink: #ffffff; --soft: #efede6; --ok: #1f7a4d; --bad: #b3261e;
+    --mono: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #171614; --panel: #201f1c; --ink: #ecebe6; --muted: #a09c92; --line: #35332e;
+            --soft: #2a2925; --accent: #e5484d; --ok: #4cc38a; --bad: #ff8a80; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  header { padding: 20px 24px 12px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 4px; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  header p { margin: 0; color: var(--muted); }
+  main { padding: 16px 24px 48px; max-width: 1500px; margin: 0 auto; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .pill { display: flex; align-items: center; gap: 8px; padding: 6px 12px; border: 1px solid var(--line);
+          border-radius: 999px; background: var(--panel); cursor: pointer; user-select: none; }
+  .pill input { accent-color: var(--accent); margin: 0; }
+  .pill small { color: var(--muted); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex: none; }
+  .dot.up { background: var(--ok); } .dot.down { background: var(--bad); }
+  nav { display: flex; gap: 4px; margin: 16px 0 12px; border-bottom: 1px solid var(--line); }
+  nav button { border: 0; background: none; color: var(--muted); font: inherit; padding: 8px 14px;
+               border-bottom: 2px solid transparent; cursor: pointer; }
+  nav button.on { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+  section { display: none; } section.on { display: block; }
+  textarea, input[type=text] { width: 100%; font: inherit; color: var(--ink); background: var(--panel);
+             border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; resize: vertical; }
+  textarea:focus, input:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+  button.btn { font: inherit; border: 1px solid var(--line); background: var(--panel); color: var(--ink);
+               border-radius: 8px; padding: 7px 14px; cursor: pointer; }
+  button.btn:hover { background: var(--soft); }
+  button.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  button.btn.primary:hover { filter: brightness(1.08); }
+  button.btn:disabled { opacity: .5; cursor: default; }
+  button.btn.rec { border-color: var(--accent); color: var(--accent); }
+  button.btn.rec.live { background: var(--accent); color: var(--accent-ink); }
+  .chip { font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line);
+          background: var(--soft); color: var(--ink); cursor: pointer; }
+  .chip.on { border-color: var(--accent); color: var(--accent); background: var(--panel); }
+  label.opt { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 14px; }
+  label.opt input { accent-color: var(--accent); }
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); margin-top: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; min-width: 0; }
+  .card h3 { margin: 0; font-size: 15px; }
+  .card .sub { color: var(--muted); font-size: 13px; }
+  .stats { font: 12px var(--mono); color: var(--muted); margin: 6px 0 10px; min-height: 18px; }
+  .out { white-space: pre-wrap; overflow-wrap: anywhere; }
+  details.think { margin-bottom: 10px; border-left: 2px solid var(--line); padding-left: 10px; color: var(--muted); font-size: 13px; }
+  details.think summary { cursor: pointer; }
+  details.think div { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 6px; }
+  .err { color: var(--bad); }
+  .ref { margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: 13px; color: var(--muted); }
+  .ref b { color: var(--ink); font-weight: 600; }
+  .drop { border: 1.5px dashed var(--line); border-radius: 10px; padding: 18px; text-align: center; color: var(--muted);
+          background: var(--panel); cursor: pointer; }
+  .drop.over { border-color: var(--accent); color: var(--accent); }
+  .drop img { max-width: 100%; max-height: 300px; border-radius: 6px; display: block; margin: 0 auto; }
+  audio { height: 34px; max-width: 100%; }
+  .hint { color: var(--muted); font-size: 13px; }
+  .two { display: grid; gap: 16px; grid-template-columns: minmax(280px, 420px) 1fr; align-items: start; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } main, header { padding-left: 14px; padding-right: 14px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Local models on the Mac mini</h1>
+  <p>Everything on this page runs on one Mac mini (M5 Pro, 64 GB). Nothing leaves the tailnet.</p>
+  <div class="pills" id="pills"></div>
+</header>
+<main>
+  <nav>
+    <button data-tab="compare" class="on">Compare</button>
+    <button data-tab="voice">Voice</button>
+    <button data-tab="image">Image</button>
+  </nav>
+  <div class="row">
+    <label class="opt"><input type="checkbox" id="think"> Thinking</label>
+    <label class="opt">Max tokens <input type="text" id="maxtok" value="800" style="width:70px;padding:4px 8px"></label>
+    <button class="btn" id="stop" disabled>Stop</button>
+    <span class="hint" id="busy"></span>
+  </div>
+
+  <section id="compare" class="on">
+    <textarea id="prompt" rows="3" placeholder="Ask all selected models the same question…"></textarea>
+    <div class="row" id="examples"></div>
+    <div class="row">
+      <button class="btn primary" id="run">Ask selected models</button>
+      <span class="hint">Models answer one after another, so the speed figures are not distorted by sharing the GPU. Muse is off by default: with it, three models compete for 64 GB, and the next answers of the other two start slowly.</span>
+    </div>
+    <div class="grid" id="compareOut"></div>
+  </section>
+
+  <section id="voice">
+    <div class="two">
+      <div>
+        <div class="row">
+          <button class="btn rec" id="rec">● Record</button>
+          <button class="btn" id="pickAudio">Choose file…</button>
+          <input type="file" id="audioFile" accept="audio/*" hidden>
+        </div>
+        <div class="row" id="samples"></div>
+        <div class="row"><audio id="player" controls hidden></audio></div>
+        <div class="hint" id="clipInfo">Record something, choose an audio file, or pick a sample clip.</div>
+        <div class="row" id="tasks" style="margin-top:14px"></div>
+        <textarea id="voicePrompt" rows="2"></textarea>
+        <div class="row"><button class="btn primary" id="runVoice" disabled>Send to Apertus</button></div>
+        <p class="hint">Only Apertus 1.5 takes audio. The clip is converted to 24 kHz mono in the browser and sent as one request; about 40 tokens per second of audio.</p>
+      </div>
+      <div class="grid" id="voiceOut" style="margin-top:0"></div>
+    </div>
+  </section>
+
+  <section id="image">
+    <div class="two">
+      <div>
+        <div class="drop" id="drop">Drop an image here, or click to choose one</div>
+        <input type="file" id="imgFile" accept="image/*" hidden>
+        <div class="row" id="imgTasks" style="margin-top:14px"></div>
+        <textarea id="imgPrompt" rows="2"></textarea>
+        <div class="row"><button class="btn primary" id="runImg" disabled>Send to Apertus</button></div>
+        <p class="hint">Only Apertus 1.5 takes images here. Large images are scaled down to 1280 px before sending.</p>
+      </div>
+      <div class="grid" id="imgOut" style="margin-top:0"></div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+// ---- models: each is an OpenAI-compatible server behind a path on this origin ----------------
+const ROOT = location.pathname.replace(/\/?(index\.html)?$/, '/'); // works with or without trailing slash
+const MODELS = [
+  { id: 'apertus', name: 'Apertus 1.5 8B', sub: 'Swiss AI Initiative · text, image, audio · MLX 8-bit',
+    base: '/v1', model: 'm1rkocasu/Apertus-v1.5-8B-MLX-8bit', media: true,
+    extra: think => ({ chat_template_kwargs: { enable_thinking: think } }) },
+  { id: 'qwen4', name: 'Qwen4 35B', sub: 'Alibaba · text · MLX 4-bit',
+    base: '/qwen4/v1', model: 'mlx-community/Qwen4-35B-A3B-4bit-text',
+    extra: think => ({ chat_template_kwargs: { enable_thinking: think } }) },
+  // Muse cannot switch reasoning off, only down; its chat template reads the level from the system text.
+  { id: 'muse', name: 'Muse Glimmer 1.5 30B', sub: 'Meta · text · GGUF Q4 via Ollama · always reasons a little',
+    base: ROOT + 'muse/v1', model: 'muse-demo',
+    extra: () => ({}), system: think => `Reasoning strength: ${think ? 32 : 8}.`, optional: true,
+    // Three models do not fit in memory at once: free Muse again as soon as it has answered.
+    unload: () => fetch(ROOT + 'muse/api/generate', { method: 'POST', body: JSON.stringify({ model: 'muse-demo', keep_alive: 0 }) }).catch(() => {}) },
+];
+const EXAMPLES = [
+  'Erkläre in drei Sätzen, was das Matterhorn ist.',
+  'Übersetze ins Berndeutsche: «Ich gehe heute Abend mit Freunden essen.»',
+  'A patient takes ibuprofen 400 mg twice daily for three days. Write this as a FHIR R4 MedicationRequest dosageInstruction in JSON.',
+  'Was ist der Unterschied zwischen dem Ständerat und dem Nationalrat?',
+  'Ein Zug fährt um 14:07 in Bern ab und braucht 56 Minuten bis Zürich. Wann kommt er an? Antworte kurz.',
+];
+const VOICE_TASKS = {
+  'Transcribe': 'Transkribiere diese Aufnahme wörtlich.',
+  'Standard German': 'Gib den Inhalt dieser Aufnahme auf Hochdeutsch wieder, nur den Text.',
+  'Summarise': 'Fasse in ein bis zwei Sätzen zusammen, was in dieser Aufnahme gesagt wird.',
+  'Which dialect?': 'Welcher Schweizer Dialekt wird in dieser Aufnahme gesprochen? Begründe kurz.',
+  'In English': 'Translate what is said in this recording into English.',
+};
+const IMG_TASKS = {
+  'Describe': 'Beschreibe dieses Bild in zwei bis drei Sätzen.',
+  'Read the text': 'Lies den gesamten Text in diesem Bild vor und gib ihn wörtlich wieder.',
+  'In English': 'Describe this picture in English.',
+};
+
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+let abort = null;
+
+// ---- header: model pills with availability -----------------------------------------------------
+for (const m of MODELS) {
+  const p = el('label', 'pill');
+  m.check = el('input'); m.check.type = 'checkbox'; m.check.checked = !m.optional;
+  m.dot = el('span', 'dot');
+  const txt = el('span'); txt.append(el('span', null, m.name + ' '), el('small', null, m.sub));
+  p.append(m.check, m.dot, txt); $('pills').append(p);
+}
+async function ping() {
+  for (const m of MODELS) {
+    try {
+      const r = await fetch(m.base + '/models', { signal: AbortSignal.timeout(6000) });
+      m.up = r.ok;
+    } catch { m.up = false; }
+    m.dot.className = 'dot ' + (m.up ? 'up' : 'down');
+    m.dot.title = m.up ? 'reachable' : 'not reachable';
+  }
+}
+ping(); setInterval(ping, 30000);
+
+// ---- tabs ----------------------------------------------------------------------------------------
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('nav button').forEach(x => x.classList.toggle('on', x === b));
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === b.dataset.tab));
+});
+
+// ---- one streaming request, rendered into a card ----------------------------------------------
+function card(parent, m) {
+  const c = el('div', 'card');
+  const stats = el('div', 'stats', 'waiting…');
+  const think = el('details', 'think'); think.hidden = true;
+  const thinkBody = el('div'); think.append(el('summary', null, 'Thinking'), thinkBody);
+  const out = el('div', 'out');
+  c.append(el('h3', null, m.name), el('div', 'sub', m.sub), stats, think, out);
+  parent.append(c);
+  return { c, stats, think, thinkBody, out };
+}
+async function ask(m, content, ui, signal) {
+  const think = $('think').checked;
+  const body = { model: m.model, stream: true, stream_options: { include_usage: true },
+                 max_tokens: parseInt($('maxtok').value) || 800, temperature: 0.7,
+                 messages: [...(m.system ? [{ role: 'system', content: m.system(think) }] : []), { role: 'user', content }],
+                 ...m.extra(think) };
+  const t0 = performance.now(); let tFirst = null, chunks = 0, usage = null, buf = '';
+  const show = done => {
+    const now = performance.now();
+    if (tFirst == null) { ui.stats.textContent = `reading prompt… ${((now - t0) / 1000).toFixed(1)} s`; return; }
+    const n = usage?.completion_tokens ?? chunks, secs = (now - tFirst) / 1000;
+    ui.stats.textContent = `first word ${((tFirst - t0) / 1000).toFixed(2)} s · ${n} tokens · ` +
+      `${secs > 0.2 ? (n / secs).toFixed(1) : '–'} tok/s · total ${((now - t0) / 1000).toFixed(1)} s` +
+      (usage?.prompt_tokens ? ` · prompt ${usage.prompt_tokens}` : '') + (done ? '' : ' …');
+  };
+  const timer = setInterval(() => show(false), 200);
+  try {
+    const r = await fetch(m.base + '/chat/completions', { method: 'POST', signal,
+      headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 400)}`);
+    const reader = r.body.getReader(), dec = new TextDecoder();
+    for (;;) {
+      const { done, value } = await reader.read(); if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let i;
+      while ((i = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1);
+        if (!line.startsWith('data:')) continue;
+        const data = line.slice(5).trim(); if (data === '[DONE]') continue;
+        let j; try { j = JSON.parse(data); } catch { continue; }
+        if (j.error) throw new Error(j.error.message || JSON.stringify(j.error));
+        if (j.usage) usage = j.usage;
+        const d = j.choices?.[0]?.delta; if (!d) continue;
+        const reasoning = d.reasoning_content || d.reasoning;
+        if (reasoning) { tFirst ??= performance.now(); chunks++; ui.think.hidden = false; ui.thinkBody.textContent += reasoning; }
+        if (d.content) { tFirst ??= performance.now(); chunks++; ui.out.textContent += d.content; }
+      }
+    }
+    show(true);
+  } catch (e) {
+    ui.stats.textContent = '';
+    ui.out.append(el('div', 'err', e.name === 'AbortError' ? 'Stopped.' : String(e.message || e)));
+  } finally { clearInterval(timer); }
+}
+async function runAll(parent, models, content, after) {
+  if (abort) return;
+  parent.replaceChildren(); abort = new AbortController(); $('stop').disabled = false;
+  const jobs = models.map(m => [m, card(parent, m)]);
+  for (const [m, ui] of jobs) {
+    if (abort.signal.aborted) { ui.stats.textContent = 'skipped'; continue; }
+    $('busy').textContent = `${m.name} is answering…`;
+    await ask(m, content, ui, abort.signal);
+    await m.unload?.();
+    after?.(ui);
+  }
+  $('busy').textContent = ''; $('stop').disabled = true; abort = null;
+}
+$('stop').onclick = () => abort?.abort();
+
+// ---- compare -------------------------------------------------------------------------------------
+for (const ex of EXAMPLES) {
+  const c = el('span', 'chip', ex.length > 58 ? ex.slice(0, 56) + '…' : ex); c.title = ex;
+  c.onclick = () => { $('prompt').value = ex; }; $('examples').append(c);
+}
+$('prompt').value = EXAMPLES[0];
+$('run').onclick = () => {
+  const text = $('prompt').value.trim(), models = MODELS.filter(m => m.check.checked);
+  if (!text || !models.length) return;
+  runAll($('compareOut'), models, text);
+};
+$('prompt').addEventListener('keydown', e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) $('run').click(); });
+
+// ---- audio: anything the browser can decode -> 24 kHz mono 16-bit WAV, base64 ---------------
+const b64 = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+async function toWav24k(arrayBuffer) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const decoded = await ctx.decodeAudioData(arrayBuffer); ctx.close();
+  const rate = 24000, frames = Math.max(1, Math.ceil(decoded.duration * rate));
+  const off = new OfflineAudioContext(1, frames, rate);
+  const src = off.createBufferSource(); src.buffer = decoded; src.connect(off.destination); src.start();
+  const pcm = (await off.startRendering()).getChannelData(0);
+  const bytes = new Uint8Array(44 + pcm.length * 2), v = new DataView(bytes.buffer);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) bytes[o + i] = s.charCodeAt(i); };
+  str(0, 'RIFF'); v.setUint32(4, 36 + pcm.length * 2, true); str(8, 'WAVEfmt '); v.setUint32(16, 16, true);
+  v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true);
+  v.setUint16(32, 2, true); v.setUint16(34, 16, true); str(36, 'data'); v.setUint32(40, pcm.length * 2, true);
+  for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
+  return { bytes, seconds: decoded.duration };
+}
+let clip = null; // { b64, seconds, ref }
+async function setClip(arrayBuffer, label, ref) {
+  try {
+    const { bytes, seconds } = await toWav24k(arrayBuffer);
+    clip = { b64: b64(bytes), seconds, ref };
+    $('player').src = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' })); $('player').hidden = false;
+    $('clipInfo').textContent = `${label} · ${seconds.toFixed(1)} s · about ${Math.round(seconds * 40)} audio tokens`;
+    $('runVoice').disabled = false;
+  } catch (e) { $('clipInfo').textContent = 'Could not read that audio: ' + (e.message || e); }
+}
+let recorder = null;
+$('rec').onclick = async () => {
+  if (recorder) { recorder.stop(); return; }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const parts = []; recorder = new MediaRecorder(stream);
+    recorder.ondataavailable = e => parts.push(e.data);
+    recorder.onstop = async () => {
+      stream.getTracks().forEach(t => t.stop()); recorder = null;
+      $('rec').classList.remove('live'); $('rec').textContent = '● Record';
+      await setClip(await new Blob(parts).arrayBuffer(), 'Your recording', null); markSample(null);
+    };
+    recorder.start(); $('rec').classList.add('live'); $('rec').textContent = '■ Stop recording';
+  } catch (e) { $('clipInfo').textContent = 'Microphone not available: ' + (e.message || e); }
+};
+$('pickAudio').onclick = () => $('audioFile').click();
+$('audioFile').onchange = async e => { const f = e.target.files[0]; if (f) { await setClip(await f.arrayBuffer(), f.name, null); markSample(null); } };
+const markSample = chip => document.querySelectorAll('#samples .chip').forEach(c => c.classList.toggle('on', c === chip));
+fetch(ROOT + 'samples/samples.json').then(r => r.json()).then(list => {
+  for (const s of list) {
+    const c = el('span', 'chip', s.label);
+    c.onclick = async () => { markSample(c); await setClip(await (await fetch(ROOT + 'samples/' + s.file)).arrayBuffer(), 'Sample: ' + s.label, s); };
+    $('samples').append(c);
+  }
+}).catch(() => {});
+function taskChips(holder, tasks, target) {
+  let first = true;
+  for (const [name, text] of Object.entries(tasks)) {
+    const c = el('span', 'chip', name);
+    c.onclick = () => { holder.querySelectorAll('.chip').forEach(x => x.classList.toggle('on', x === c)); target.value = text; };
+    holder.append(c); if (first) { c.click(); first = false; }
+  }
+}
+taskChips($('tasks'), VOICE_TASKS, $('voicePrompt'));
+$('runVoice').onclick = () => {
+  if (!clip) return; const ref = clip.ref;
+  runAll($('voiceOut'), [MODELS[0]], [
+    { type: 'input_audio', input_audio: { data: clip.b64, format: 'wav' } },
+    { type: 'text', text: $('voicePrompt').value.trim() }], ui => {
+      if (!ref) return;
+      const r = el('div', 'ref'); r.append(el('b', null, 'What was actually said'), el('br'));
+      if (ref.ch) r.append('Dialect: ' + ref.ch, el('br'));
+      r.append('Standard German: ' + ref.de); ui.c.append(r);
+    });
+};
+
+// ---- image ---------------------------------------------------------------------------------------
+let imageUrl = null;
+function setImage(file) {
+  const img = new Image();
+  img.onload = () => {
+    const k = Math.min(1, 1280 / Math.max(img.width, img.height));
+    const cv = Object.assign(document.createElement('canvas'), { width: Math.round(img.width * k), height: Math.round(img.height * k) });
+    cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+    imageUrl = cv.toDataURL('image/jpeg', 0.9);
+    const shown = new Image(); shown.src = imageUrl; $('drop').replaceChildren(shown); $('runImg').disabled = false;
+  };
+  img.src = URL.createObjectURL(file);
+}
+$('drop').onclick = () => $('imgFile').click();
+$('imgFile').onchange = e => e.target.files[0] && setImage(e.target.files[0]);
+$('drop').ondragover = e => { e.preventDefault(); $('drop').classList.add('over'); };
+$('drop').ondragleave = () => $('drop').classList.remove('over');
+$('drop').ondrop = e => { e.preventDefault(); $('drop').classList.remove('over'); const f = e.dataTransfer.files[0]; if (f) setImage(f); };
+document.addEventListener('paste', e => { const f = [...e.clipboardData.files].find(f => f.type.startsWith('image/')); if (f) setImage(f); });
+taskChips($('imgTasks'), IMG_TASKS, $('imgPrompt'));
+$('runImg').onclick = () => imageUrl && runAll($('imgOut'), [MODELS[0]], [
+  { type: 'image_url', image_url: { url: imageUrl } },
+  { type: 'text', text: $('imgPrompt').value.trim() }]);
+</script>
+</body>
+</html>
