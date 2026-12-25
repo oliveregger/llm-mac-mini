@@ -1,6 +1,6 @@
 # 11. Flexpa LLM FHIR eval: Apertus and Qwen
 
-Status: **done on 2026-11-27** (extraction), generation suite on 2026-12-01, Qwen4 added on 2026-12-10.
+Status: **done on 2026-11-27** (extraction), generation suite on 2026-12-01, Qwen4 added on 2026-12-10, Muse Glimmer 1.5 30B added on 2026-12-24.
 
 [Flexpa's LLM FHIR eval](https://www.flexpa.com/eval) ([code](https://github.com/flexpa/llm-fhir-eval)) tests whether a model can answer questions from FHIR resources. This runs its v1 **extraction** suite against the two local models:
 
@@ -108,6 +108,54 @@ The Qwen3.6 and Apertus runs are from 2026-12-01.
 - **Qwen3.6's errors are about half terminology** (unknown codes and wrong displays via tx.fhir.org), then missing required elements, invalid UUIDs and unrecognized properties. Wrong displays count as errors because of `displayIssuesAreWarnings: false`.
 - **Apertus never returned a Bundle** (no `resourceType: Bundle`). With the tool it emitted 303 tool calls in one turn on every note and then answered in XML or broken JSON; that run took 1 h 6 min, the others 2 to 6 min.
 
+## Muse Glimmer 1.5 30B (2026-12-24)
+
+Meta's Muse Glimmer 1.5 30B (GGUF `UD-Q4_K_XL` from `unsloth/Muse-Glimmer-1.5-30B-GGUF`, 19 GB with the vision projector) ran both suites through Ollama 0.40.25 on port 11434. Apertus and Qwen4 were stopped.
+
+- **Reasoning at the lowest level, not off.** Muse cannot switch reasoning off and Ollama rejects `reasoning_effort` for it. Its chat template reads the level from the system text, so the Ollama variant used here sets `Reasoning strength: 8.` (the default is 512). The other models ran with thinking off, so this is not a like-for-like comparison.
+- **Context 131,072 tokens** in the same variant; the large record is about 76,000 tokens for Muse's tokenizer.
+
+  ```sh
+  ollama pull hf.co/unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL
+  printf 'FROM hf.co/unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL\nPARAMETER num_ctx 131072\nSYSTEM "Reasoning strength: 8."\n' > Modelfile.eval
+  ollama create muse-eval -f Modelfile.eval
+  ```
+
+- **Sampling:** temperature 1.0, top_p 0.95, top_k 64, as Meta recommends. `top_k` is sent in the request; whether Ollama's OpenAI endpoint applies it was not checked.
+- **A provider of our own:** promptfoo 0.113.3's `openai:chat` provider returns `message.reasoning` instead of the answer whenever that field is set, so correct answers failed. [`fhir/config/ChatCompletionsContentOnly.mjs`](../fhir/config/ChatCompletionsContentOnly.mjs) returns only `message.content`; copy it to `evals/` in the clone.
+- **Ollama 0.40.16 could not load the model** ("unknown pre-tokenizer type: 'inkling2'"); 0.40.25 does.
+
+### Extraction
+
+| Model | Specialist | Minimalist | 62 small (Specialist / Minimalist) | 10 large (Specialist / Minimalist) |
+|---|---:|---:|---:|---:|
+| Muse Glimmer 1.5 30B Q4 | **69/72 (95.8%)** | **69/72 (95.8%)** | 60 / 59 | 9 / 10 |
+| Qwen4 35B-A3B 4-bit | **69/72 (95.8%)** | 25/72 (34.7%) | 60 / 18 | 9 / 7 |
+| Qwen3.6 35B-A3B 4-bit | 63/72 (87.5%) | 62/72 (86.1%) | 54 / 54 | 9 / 8 |
+| Apertus 1.5 8B 8-bit | 55/72 (76.4%) | 52/72 (72.2%) | 51 / 47 | 4 / 5 |
+
+- **Muse ties Qwen4 with the Specialist prompt and keeps its score with the Minimalist prompt**, where Qwen4 drops to 25. It stays terse without being told to.
+- **Specialist misses:** a diastolic value written differently from the expected "82 mmHg", the claim reconciliation equation, and two condition durations on the large record.
+- **Minimalist misses:** "Yes" instead of "true", a sentence instead of "N/A" for a missing severity, and one list of severities.
+- **Time:** about 8 min for the 62 small cases with either prompt (7.6 s per case), 7.5 min (Specialist) and 11.5 min (Minimalist) for the 10 large-record cases.
+- **Memory was not sampled** for this run. Before it started, with the model loaded at 131,072 context and the MLX servers stopped, free system memory was 61%. No run was stopped and there were no errors.
+
+### Generation
+
+| Model | Zero-shot | Multi-turn tool use |
+|---|---:|---:|
+| Muse Glimmer 1.5 30B Q4 | 2/14 | **9/14** |
+| Qwen4 35B-A3B 4-bit | 2/14 | 4/14 |
+| Qwen3.6 35B-A3B 4-bit | 1/14 | 1/14 |
+| Apertus 1.5 8B 8-bit | 0/14 | 0/14 |
+
+- **Muse uses the validation tool on every note**: 1 to 7 calls, 48 in total, and 9 Bundles end up valid and complete.
+- **The 5 tool-use failures:** four Bundles lack a resource or value the note asks for, one answer is invalid JSON.
+- **Zero-shot:** 5 of the 12 failures are answers the validator assertion could not parse, each with one closing brace too many after the Patient resource. The others are validator errors: unknown codes and wrong displays, missing required elements in the blood pressure profile, unrecognized properties, and a `fullUrl` that is not absolute.
+- **Time:** 11 min for zero-shot, 41 min for tool use (about 3 min per note, up to 7 min).
+
+The results are from one run at temperature 1.0, so a rerun can differ by a case or two.
+
 ## Cost
 
 The GPT-4.1 grader read about 2.3 million tokens, roughly USD 4.60. That is more than expected: the factuality check sends the whole prompt, including the large patient record, to the grader.
@@ -136,6 +184,8 @@ The GPT-4.1 grader read about 2.3 million tokens, roughly USD 4.60. That is more
    ~/apertus-mac-mini/fhir/run.sh
    python3 ~/apertus-mac-mini/fhir/summarize.py
    ```
+
+For Muse: create the `muse-eval` variant as shown [above](#muse-glimmer-15-30b-2026-12-24), stop the MLX servers, then `MODELS=muse fhir/run.sh` and `MODELS=muse fhir/generation/run.sh`. The run of 2026-12-24 called promptfoo directly with the same configs and options, before `muse` was added to the two scripts; the scripts themselves have not been run for Muse yet.
 
 `fhir/config/` holds our providers file and the configs: `-local` runs all cases, `-local-small` the 62 small ones, `-local-large` the 10 large-record ones. The raw `results/*.json` and `*.log` files contain Flexpa's test data and are not committed.
 

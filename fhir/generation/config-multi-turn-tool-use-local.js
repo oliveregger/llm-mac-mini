@@ -62,6 +62,18 @@ const config = {
         extraBody: { top_k: 20, presence_penalty: 1.5, chat_template_kwargs: { enable_thinking: false } },
       },
     },
+    {
+      ...common,
+      label: 'muse-glimmer-1.5-30b',
+      config: {
+        ...toolConfig,
+        apiBaseUrl: 'http://127.0.0.1:11434/v1',
+        model: 'muse-eval', // Ollama variant: 131072 context, reasoning at its lowest level
+        temperature: 1.0,
+        top_p: 0.95,
+        extraBody: { top_k: 64 },
+      },
+    },
   ],
 
   prompts: [

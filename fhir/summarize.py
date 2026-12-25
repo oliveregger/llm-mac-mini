@@ -15,6 +15,6 @@ for f in sorted(glob.glob("results/*-*-*.json")):
         tot[(model, prompt)] += r["success"]; tot[(model, prompt, "n")] += 1
 with open("results/summary.csv", "w", newline="") as fh:
     w = csv.DictWriter(fh, fieldnames=rows[0].keys()); w.writeheader(); w.writerows(rows)
-for m in ("qwen4", "qwen", "apertus"):
+for m in ("muse", "qwen4", "qwen", "apertus"):
     for p in ("specialist", "minimalist"):
         print(f"{m:8} {p:11} {tot[(m, p)]}/{tot[(m, p, 'n')]}")

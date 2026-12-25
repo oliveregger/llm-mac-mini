@@ -15,7 +15,7 @@ OUT=results; mkdir -p $OUT; RES=$PWD/$OUT
 FIRST=${N:+--filter-first-n $N}
 
 MODELS=(${=MODELS:-qwen apertus})   # MODELS="qwen4" runs only Qwen4
-typeset -A PORT=(apertus 8080 qwen 8081 qwen4 8086) FILTER=(apertus apertus qwen qwen3 qwen4 qwen4)
+typeset -A PORT=(apertus 8080 qwen 8081 qwen4 8086 muse 11434) FILTER=(apertus apertus qwen qwen3 qwen4 qwen4 muse muse)
 for m in $MODELS; do lsof -tiTCP:$PORT[$m] -sTCP:LISTEN >/dev/null || { echo "no model server on $PORT[$m]"; exit 1; }; done
 curl -s -m 600 -X POST $VALIDATOR_URL -H 'Content-Type: application/json' \
   -d '{"cliContext":{"sv":"4.0.1","ig":["hl7.fhir.us.core#4.0.0"]},"filesToValidate":[{"fileName":"p.json","fileContent":"{\"resourceType\":\"Patient\"}","fileType":"json"}]}' \
@@ -23,6 +23,7 @@ curl -s -m 600 -X POST $VALIDATOR_URL -H 'Content-Type: application/json' \
 
 cp validate-local.mjs validateFhirBundle-local.mjs providers-local-generation.yaml ChatCompletionsWithRecursiveToolCalls.mjs \
    config-zero-shot-bundle-local.yaml config-multi-turn-tool-use-local.js $EVAL/evals/generation/
+cp ../config/ChatCompletionsContentOnly.mjs $EVAL/evals/   # provider for Muse (MODELS="muse")
 
 run() {  # config provider-regex name
   echo "== $3 $(date +%T)"
