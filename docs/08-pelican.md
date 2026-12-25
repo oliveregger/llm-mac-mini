@@ -1,6 +1,6 @@
 # 08 Pelican on a bicycle
 
-Status: **done on 2026-11-26**, including follow-ups with temperature 0.2, Qwen3 8B, and the larger Qwen3.6 35B-A3B and Qwen3.8 27B with memory measurements. Qwen4 35B-A3B added on 2026-12-10. Gallery: [pelican/gallery.html](../pelican/gallery.html).
+Status: **done on 2026-11-26**, including follow-ups with temperature 0.2, Qwen3 8B, and the larger Qwen3.6 35B-A3B and Qwen3.8 27B with memory measurements. Qwen4 35B-A3B added on 2026-12-10, Muse Glimmer 1.5 30B on 2026-12-25. Gallery: [pelican/gallery.html](../pelican/gallery.html).
 
 Simon Willison's informal test: `Generate an SVG of a pelican riding a bicycle`. Nine runs against the local server, three per thinking level, temperature 0.8, top_p 0.9, seeds 1001 to 1003.
 
@@ -103,6 +103,30 @@ Tested 2026-12-10 with `mlx-community/Qwen4-35B-A3B-4bit-text` (text only, 31 GB
 - **Qwen4 writes much more than Qwen3.6**: 4,140 tokens without thinking against 1,647. At 63 tokens/s against 86, a drawing without thinking takes 67 s instead of 19 s.
 - **Memory:** 31.7 GB loaded, 34.1 GB peak over the batch (server started with `--prompt-cache-size 1`). Free system memory never fell below 32%. The size comes from a 20B n-gram embedding table next to the 35B weights; it does not fit next to both Apertus and Qwen3.6 in 64 GB.
 
+## Follow-up: Muse Glimmer 1.5 30B
+
+Tested 2026-12-25 with Meta's Muse Glimmer 1.5 30B, a dense model (Apache 2.0, not gated), as GGUF `UD-Q4_K_XL` from `unsloth/Muse-Glimmer-1.5-30B-GGUF` (19 GB with the vision projector) through Ollama 0.40.25. Run by [`pelican/run-muse.sh`](../pelican/run-muse.sh).
+
+- **Not MLX:** this is the only model here served by Ollama (llama.cpp). Ollama 0.40.16 could not load it ("unknown pre-tokenizer type: 'inkling2'").
+- **Levels:** reasoning cannot be switched off, and Ollama rejects `reasoning_effort` for this model. The chat template reads the level from the system text, so the levels are `Reasoning strength: 8.` (low), `32.` (medium), `256.` (high) and `512.` (xhigh, the default). There is no off level.
+- **Sampling** follows Meta: temperature 1.0, top_p 0.95, top_k 64. `top_k` is set in the Ollama model variant.
+- **Token limit:** 32,768, as for Qwen4, with a 36,864-token context.
+- **Apertus and Qwen4 were stopped** for this run.
+
+| Level | Avg time | Avg tokens | SVG produced | Valid SVG | Tokens/s |
+|---|---:|---:|---:|---:|---:|
+| low (8) | 158 s | 2,632 | 3 of 3 | 2 of 3 | 16.7 |
+| medium (32) | 269 s | 4,488 | 3 of 3 | 3 of 3 | 16.7 |
+| high (256) | 674 s | 10,963 | 3 of 3 | 3 of 3 | 16.3 |
+| xhigh (512) | 738 s | 12,403 | 3 of 3 | 3 of 3 | 16.8 |
+
+- **All 12 runs draw a pelican riding a bicycle**: a white pelican with an orange pouch beak on a red diamond-frame bike with spokes, legs to the pedals, sky, sun, clouds and ground. Most add a basket on the handlebars, several a fish in it, two a caption, two a cap or helmet.
+- **The lowest level is already good.** From medium upwards a wing reaches the handlebars in most drawings. High and xhigh are not clearly better than medium and take 2.5 times as long.
+- **High and xhigh are nearly the same**: 11,000 against 12,400 tokens, with 18,000 to 32,000 characters of reasoning each. No run came near the token limit, unlike Qwen4 at xhigh.
+- **One invalid SVG**: `low-1` repeats an attribute on one element; `render.py` repairs it.
+- **Slow next to Qwen4**: about 17 tokens/s against 63. A drawing at the lowest level takes 2.6 minutes; Qwen4 without thinking takes 67 s for more tokens.
+- **Memory:** the Ollama model process holds 20.0 GB (RSS) after loading and 21.1 GB at its peak; free system memory never fell below 62%. `footprint` reports only 4.5 to 5.6 GB for it, because the weights are a memory-mapped file, so the RSS column of [`results-muse-glimmer-30b-memory.csv`](../pelican/results-muse-glimmer-30b-memory.csv) is the one to read. Sampling started about a minute after loading, during the first run.
+
 ## Fixed seed in mlx-vlm
 
 mlx-vlm 0.8.0 derives the sampling key from a fixed default seed (`DEFAULT_SEED` in `mlx_vlm/server/generation.py`). Identical requests therefore return byte-identical answers even at temperature 0.8. This also applies to Pi. Pass `"seed"` in the request to get different samples.
@@ -122,4 +146,4 @@ python3 gallery.py                           # builds gallery.html from all thre
 
 The Qwen weights are kept in the Hugging Face cache so the comparison servers start without a new download: Qwen3-8B 8.1 GB, Qwen3.6-35B-A3B-4bit 19 GB, Qwen3.8-27B-8bit 28 GB, Qwen4-35B-A3B-4bit-text 31 GB.
 
-The larger models: `./run-qwen-big.sh` (set `PORT` if 8081 is busy). Qwen4: `./run-qwen4.sh`.
+The larger models: `./run-qwen-big.sh` (set `PORT` if 8081 is busy). Qwen4: `./run-qwen4.sh`. Muse: `./run-muse.sh` (needs Ollama running and the MLX servers stopped), then `python3 gallery.py`.

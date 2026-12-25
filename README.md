@@ -51,7 +51,7 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 | 3b | Image and audio input | [02-setup-mlx](docs/02-setup-mlx.md) | done, synthetic inputs only |
 | 4 | Serve an API, start at login, tool calling, Pi in herdr | [03-serving-and-herdr](docs/03-serving-and-herdr.md) | done, reboot test open |
 | 4b | Demo video: chat and web search tool call in Pi | [07-demo](docs/07-demo.md) | done |
-| 4c | Pelican on a bicycle SVG test by thinking level, vs Qwen 8B to 35B, with memory | [08-pelican](docs/08-pelican.md) | done |
+| 4c | Pelican on a bicycle SVG test by thinking level, vs Qwen 8B to 35B and Muse 30B, with memory | [08-pelican](docs/08-pelican.md) | done |
 | 4d | Qwen3.6 35B-A3B in Pi, same tool tests as Apertus | [09-pi-qwen](docs/09-pi-qwen.md) | done |
 | 4e | Tutorial and video: coding with Pi and Qwen3.6 in herdr | [10-tutorial-pi-qwen](docs/10-tutorial-pi-qwen.md) | done |
 | 4f | Flexpa LLM FHIR eval (extraction and generation): Apertus, Qwen3.6, Qwen4, Muse | [11-fhir-eval](docs/11-fhir-eval.md) | done |

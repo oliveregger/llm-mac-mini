@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" width="900" height="600" role="img" aria-labelledby="title desc">
+  <title id="title">A pelican riding a bicycle</title>
+  <desc id="desc">A white pelican with a long orange beak pedaling a red bicycle along a sandy shore under a blue sky.</desc>
+
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6EC6FF"/>
+      <stop offset="65%" stop-color="#BDEBFF"/>
+      <stop offset="100%" stop-color="#FFF3C4"/>
+    </linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F2D38A"/>
+      <stop offset="100%" stop-color="#D9A94F"/>
+    </linearGradient>
+    <linearGradient id="beak" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFA726"/>
+      <stop offset="100%" stop-color="#F57C00"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="900" height="600" fill="url(#sky)"/>
+
+  <!-- Sun -->
+  <circle cx="140" cy="95" r="52" fill="#FFD93D"/>
+  <circle cx="140" cy="95" r="38" fill="#FFE873"/>
+
+  <!-- Clouds -->
+  <g fill="#FFFFFF" opacity="0.95">
+    <ellipse cx="330" cy="75" rx="62" ry="22"/>
+    <ellipse cx="365" cy="60" rx="42" ry="20"/>
+    <ellipse cx="300" cy="62" rx="34" ry="16"/>
+    <ellipse cx="700" cy="110" rx="58" ry="20"/>
+    <ellipse cx="730" cy="95" rx="38" ry="17"/>
+    <ellipse cx="665" cy="97" rx="30" ry="14"/>
+  </g>
+
+  <!-- Sea on the horizon -->
+  <rect x="0" y="425" width="900" height="28" fill="#3BA7C9" opacity="0.55"/>
+  <path d="M0 440 Q 60 432 120 440 T 240 440 T 360 440 T 480 440 T 600 440 T 720 440 T 840 440 T 960 440" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7"/>
+
+  <!-- Ground -->
+  <rect x="0" y="515" width="900" height="85" fill="url(#sand)"/>
+  <ellipse cx="405" cy="518" rx="290" ry="13" fill="#000000" opacity="0.15"/>
+  <line x1="0" y1="550" x2="900" y2="550" stroke="#C98F35" stroke-width="3" stroke-dasharray="28 18" opacity="0.6"/>
+
+  <!-- Speed lines -->
+  <g stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.85">
+    <line x1="70" y1="270" x2="160" y2="270"/>
+    <line x1="45" y1="310" x2="135" y2="310"/>
+    <line x1="80" y1="350" x2="155" y2="350"/>
+  </g>
+
+  <!-- BICYCLE -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- Wheels -->
+    <g fill="none" stroke="#222222" stroke-width="9">
+      <circle cx="280" cy="440" r="75"/>
+      <circle cx="530" cy="440" r="75"/>
+    </g>
+    <g fill="none" stroke="#BDBDBD" stroke-width="3">
+      <circle cx="280" cy="440" r="65"/>
+      <circle cx="530" cy="440" r="65"/>
+    </g>
+    <!-- Spokes: rear -->
+    <g stroke="#9E9E9E" stroke-width="3">
+      <line x1="280" y1="440" x2="280" y2="375"/><line x1="280" y1="440" x2="326" y2="396"/>
+      <line x1="280" y1="440" x2="345" y2="440"/><line x1="280" y1="440" x2="326" y2="484"/>
+      <line x1="280" y1="440" x2="280" y2="505"/><line x1="280" y1="440" x2="234" y2="484"/>
+      <line x1="280" y1="440" x2="215" y2="440"/><line x1="280" y1="440" x2="234" y2="396"/>
+    </g>
+    <!-- Spokes: front -->
+    <g stroke="#9E9E9E" stroke-width="3">
+      <line x1="530" y1="440" x2="530" y2="375"/><line x1="530" y1="440" x2="576" y2="396"/>
+      <line x1="530" y1="440" x2="595" y2="440"/><line x1="530" y1="440" x2="576" y2="484"/>
+      <line x1="530" y1="440" x2="530" y2="505"/><line x1="530" y1="440" x2="484" y2="484"/>
+      <line x1="530" y1="440" x2="455" y2="440"/><line x1="530" y1="440" x2="484" y2="396"/>
+    </g>
+    <!-- Hubs -->
+    <circle cx="280" cy="440" r="9" fill="#555555"/>
+    <circle cx="530" cy="440" r="9" fill="#555555"/>
+
+    <!-- Chain -->
+    <line x1="405" y1="435" x2="280" y2="435" stroke="#777777" stroke-width="4" stroke-dasharray="6 5"/>
+
+    <!-- Frame -->
+    <g fill="none" stroke="#E53935" stroke-width="9">
+      <line x1="315" y1="330" x2="280" y2="440"/> <!-- seat stay -->
+      <line x1="405" y1="440" x2="280" y2="440"/> <!-- chain stay -->
+      <line x1="315" y1="330" x2="515" y2="335"/> <!-- top tube -->
+      <line x1="405" y1="440" x2="520" y2="360"/> <!-- down tube -->
+      <line x1="515" y1="335" x2="530" y2="440"/> <!-- head tube / fork -->
+    </g>
+    <line x1="315" y1="330" x2="308" y2="300" stroke="#444444" stroke-width="7"/> <!-- seat post -->
+    <path d="M 283 298 Q 310 288 338 298 Q 310 308 283 298 Z" fill="#222222"/> <!-- saddle -->
+    <path d="M 515 335 Q 540 295 575 308 Q 545 320 530 335" fill="none" stroke="#222222" stroke-width="7"/> <!-- handlebar -->
+
+    <!-- Crank and pedals -->
+    <circle cx="405" cy="440" r="18" fill="#EEEEEE" stroke="#555555" stroke-width="4"/>
+    <line x1="405" y1="440" x2="385" y2="410" stroke="#333333" stroke-width="8"/>
+    <line x1="405" y1="440" x2="425" y2="470" stroke="#333333" stroke-width="8"/>
+    <rect x="372" y="402" width="30" height="9" rx="4" fill="#222222" transform="rotate(-35 387 406)"/>
+    <rect x="412" y="466" width="30" height="9" rx="4" fill="#222222" transform="rotate(-35 427 470)"/>
+  </g>
+
+  <!-- PELICAN: tail behind body -->
+  <path d="M 280 245 L 208 222 L 225 255 L 205 272 L 280 278 Z" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- PELICAN: back leg -->
+  <path d="M 382 318 L 412 415 L 427 468" fill="none" stroke="#E88B00" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 412 415 L 427 468" fill="none" stroke="#FFB74D" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- PELICAN: body -->
+  <ellipse cx="362" cy="268" rx="108" ry="54" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="3" transform="rotate(-8 362 268)"/>
+  <ellipse cx="362" cy="282" rx="88" ry="32" fill="#EEEEEE" transform="rotate(-8 362 282)"/>
+
+  <!-- Wing -->
+  <path d="M 298 232 Q 385 205 435 258 Q 385 302 310 288 Q 276 262 298 232 Z" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="3"/>
+  <path d="M 315 245 Q 375 235 420 262" fill="none" stroke="#BDBDBD" stroke-width="3"/>
+  <path d="M 320 268 Q 370 260 410 280" fill="none" stroke="#BDBDBD" stroke-width="3"/>
+
+  <!-- PELICAN: front leg -->
+  <path d="M 338 314 L 364 374 L 386 408" fill="none" stroke="#FF8F00" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 364 374 L 386 408" fill="none" stroke="#FFB74D" stroke-width="6" stroke-linecap="round"/>
+
+  <!-- Webbed feet on pedals -->
+  <g fill="#FF9800" stroke="#E65100" stroke-width="2" stroke-linejoin="round">
+    <path d="M 386 408 L 368 420 L 384 424 L 375 435 L 394 430 L 402 438 L 405 416 Z"/>
+    <path d="M 427 468 L 409 480 L 425 484 L 416 495 L 435 490 L 443 498 L 446 476 Z"/>
+  </g>
+
+  <!-- PELICAN: neck -->
+  <path d="M 445 242 C 478 200, 462 158, 490 128" fill="none" stroke="#BDBDBD" stroke-width="42" stroke-linecap="round"/>
+  <path d="M 445 242 C 478 200, 462 158, 490 128" fill="none" stroke="#FFFFFF" stroke-width="34" stroke-linecap="round"/>
+
+  <!-- Head -->
+  <ellipse cx="500" cy="118" rx="40" ry="29" fill="#FFFFFF" stroke="#BDBDBD" stroke-width="3" transform="rotate(-10 500 118)"/>
+  <path d="M 482 92 Q 472 78 458 76 M 494 90 Q 490 74 478 70" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round"/>
+
+  <!-- Beak: pouch -->
+  <path d="M 532 132 L 676 122 Q 616 188 544 148 Z" fill="#FFB74D" stroke="#EF6C00" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M 540 138 Q 610 168 666 128" fill="none" stroke="#EF6C00" stroke-width="2" opacity="0.6"/>
+  <!-- Beak: upper -->
+  <path d="M 528 100 L 692 124 L 530 133 Z" fill="url(#beak)" stroke="#E65100" stroke-width="3" stroke-linejoin="round"/>
+
+  <!-- Eye -->
+  <circle cx="508" cy="112" r="8" fill="#FFFFFF" stroke="#9E9E9E" stroke-width="1.5"/>
+  <circle cx="510" cy="112" r="4" fill="#111111"/>
+  <circle cx="511.5" cy="110.5" r="1.4" fill="#FFFFFF"/>
+
+  <!-- Front basket with a fish -->
+  <g>
+    <path d="M 575 308 L 585 285 L 565 270 L 548 292 Z" fill="#4FC3F7" stroke="#0288D1" stroke-width="3"/>
+    <path d="M 575 308 L 590 290" stroke="#0288D1" stroke-width="3"/>
+    <path d="M 545 345 L 635 345 L 622 418 L 558 418 Z" fill="#8D6E63" stroke="#5D4037" stroke-width="3"/>
+    <path d="M 553 365 L 627 365 M 556 390 L 624 390" stroke="#5D4037" stroke-width="3"/>
+    <path d="M 545 345 L 635 345 L 630 362 L 550 362 Z" fill="#A1887F"/>
+  </g>
+
+  <text x="50" y="575" font-family="Verdana, sans-serif" font-size="22" font-weight="bold" fill="#5D4037" opacity="0.85">Pelican Commuter</text>
+</svg>

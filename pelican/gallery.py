@@ -23,6 +23,11 @@ EXPERIMENTS = [
      "2026-12-03: 3B active parameters per token plus a 20B n-gram embedding table. Reasoning effort is "
      "off, low, high (the default) or xhigh. Thinking runs use temperature 1.0, top_p 0.95, top_k 20; "
      "non-thinking runs 0.7, 0.8, top_k 20, presence_penalty 1.5. Limit 32,768 tokens."),
+    ("results-muse-glimmer-30b", "muse", "Muse Glimmer 1.5 30B, GGUF Q4",
+     "Meta's dense 30B model (unsloth/Muse-Glimmer-1.5-30B-GGUF, UD-Q4_K_XL) through Ollama, about 17 tokens/s. "
+     "Reasoning cannot be switched off: the levels low, medium, high and xhigh are the system text "
+     "\"Reasoning strength: 8, 32, 256 or 512\" (512 is the default). Temperature 1.0, top_p 0.95, top_k 64. "
+     "Limit 32,768 tokens."),
 ]
 LEVELS = [
     ("off", "Thinking off"),

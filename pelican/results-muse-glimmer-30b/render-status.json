@@ -1,0 +1,62 @@
+{
+  "high-1": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "high-2": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "high-3": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "low-1": {
+    "valid_xml": false,
+    "rendered": true,
+    "error": ""
+  },
+  "low-2": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "low-3": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "medium-1": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "medium-2": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "medium-3": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "xhigh-1": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "xhigh-2": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  },
+  "xhigh-3": {
+    "valid_xml": true,
+    "rendered": true,
+    "error": ""
+  }
+}
