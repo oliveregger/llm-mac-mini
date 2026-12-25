@@ -1,0 +1,4 @@
+{
+  "defaultProvider": "qwen4-local",
+  "defaultModel": "mlx-community/Qwen4-35B-A3B-4bit-text"
+}

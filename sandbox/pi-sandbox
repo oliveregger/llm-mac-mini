@@ -1,0 +1,82 @@
+#!/bin/bash
+# Run Pi in a Docker container with only the current directory mounted.
+# The model servers stay on the host; inside a herdr pane the agent state is
+# reported through herdr-relay.py. See docs/12-pi-sandbox.md.
+#
+#   pi-sandbox [pi arguments]      start Pi on $PWD
+#   pi-sandbox --build             rebuild the image and exit
+#
+# Environment:
+#   PI_SANDBOX_IMAGE   image name (default pi-sandbox)
+#   PI_SANDBOX_HOME    host directory for config and sessions (default ~/.pi/sandbox)
+#   PI_SANDBOX_ENV     space-separated variables to pass in, e.g. "BRAVE_API_KEY"
+set -euo pipefail
+
+HERE=$(cd "$(dirname "$(readlink -f "$0")")" && pwd)
+IMAGE=${PI_SANDBOX_IMAGE:-pi-sandbox}
+STATE=${PI_SANDBOX_HOME:-$HOME/.pi/sandbox}
+AGENT=${PI_CODING_AGENT_DIR:-$HOME/.pi/agent}
+
+if [[ ${1:-} == --build ]]; then
+  exec docker build -t "$IMAGE" "$HERE"
+fi
+docker image inspect "$IMAGE" >/dev/null 2>&1 || docker build -t "$IMAGE" "$HERE"
+
+case $PWD in
+  /|"$HOME"|/Users|/tmp|/private/tmp)
+    echo "pi-sandbox: refusing to mount $PWD; cd into a project directory first" >&2
+    exit 1 ;;
+esac
+
+# Fresh config on every start, so a session cannot change the next one.
+# Only the sessions of this directory are kept and writable.
+RUN=$STATE/run/$$
+drop_run() {  # remove one run directory: only the files this script creates
+  rm -f "$1/models.json" "$1/settings.json" "$1/relay.port" "$1/relay.port.tmp" "$1"/extensions/*.ts
+  rmdir "$1/extensions" "$1" 2>/dev/null || true
+}
+for old in "$STATE"/run/*; do  # left behind by a killed session
+  if [[ -d $old ]] && ! kill -0 "${old##*/}" 2>/dev/null; then drop_run "$old"; fi
+done
+SESSIONS=$STATE/sessions/${PWD//\//-}
+mkdir -p "$SESSIONS" "$RUN/extensions"
+sed 's#//127\.0\.0\.1:#//host.docker.internal:#; s#//localhost:#//host.docker.internal:#' \
+  "$AGENT/models.json" > "$RUN/models.json"
+cp "$HERE/settings.json" "$RUN/settings.json"
+cp "$AGENT"/extensions/*.ts "$RUN/extensions/" 2>/dev/null || true
+
+RELAY_PID=
+cleanup() {
+  if [[ -n $RELAY_PID ]]; then
+    kill "$RELAY_PID" 2>/dev/null || true
+    wait "$RELAY_PID" 2>/dev/null || true
+  fi
+  drop_run "$RUN"
+}
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 143' TERM
+
+ARGS=(--rm --init
+  -v "$PWD:/workspace"
+  -v "$SESSIONS:/root/.pi/agent/sessions"
+  -v "$RUN/models.json:/root/.pi/agent/models.json:ro"
+  -v "$RUN/settings.json:/root/.pi/agent/settings.json:ro"
+  -v "$RUN/extensions:/root/.pi/agent/extensions:ro"
+  -e TERM -e COLORTERM)
+if [[ -t 0 ]]; then ARGS+=(-it); fi
+for name in ${PI_SANDBOX_ENV:-}; do ARGS+=(-e "$name"); done
+
+# Inside herdr: start the state relay for this pane.
+if [[ ${HERDR_ENV:-} == 1 && -S ${HERDR_SOCKET_PATH:-} && -n ${HERDR_PANE_ID:-} && -t 0 ]]; then
+  python3 "$HERE/herdr-relay.py" --port-file "$RUN/relay.port" 2>>"$STATE/relay.log" &
+  RELAY_PID=$!
+  for _ in $(seq 30); do [[ -s $RUN/relay.port ]] && break; sleep 0.1; done
+  if [[ -s $RUN/relay.port ]]; then
+    ARGS+=(-e "HERDR_RELAY_PORT=$(cat "$RUN/relay.port")")
+  else
+    echo "pi-sandbox: herdr relay did not start, see $STATE/relay.log" >&2
+  fi
+fi
+
+docker run "${ARGS[@]}" "$IMAGE" "$@"

@@ -110,6 +110,8 @@ Start `pi` in any herdr pane. It opens with Apertus selected; `/model` switches 
 
 A recorded session is in [07-demo](07-demo.md).
 
+Pi runs here with the full rights of the user. To run it in a container and keep the herdr status, see [12-pi-sandbox](12-pi-sandbox.md).
+
 ## 3.7 Context size
 
 The model supports 262,144 tokens. Pi is told 32,768 for now, so that it compacts early and memory stays predictable. Raise `contextWindow` in `models.json` once longer sessions have been observed.
