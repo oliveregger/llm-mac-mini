@@ -122,7 +122,7 @@ Meta's Muse Glimmer 1.5 30B (GGUF `UD-Q4_K_XL` from `unsloth/Muse-Glimmer-1.5-30
   ```
 
 - **Sampling:** temperature 1.0, top_p 0.95, top_k 64, as Meta recommends. `top_k` is sent in the request; whether Ollama's OpenAI endpoint applies it was not checked.
-- **A provider of our own:** promptfoo 0.113.3's `openai:chat` provider returns `message.reasoning` instead of the answer whenever that field is set, so correct answers failed. [`fhir/config/ChatCompletionsContentOnly.mjs`](../fhir/config/ChatCompletionsContentOnly.mjs) returns only `message.content`; copy it to `evals/` in the clone.
+- **A provider of our own:** promptfoo 0.113.3's `openai:chat` provider returns `message.reasoning` instead of the answer whenever that field is set, so correct answers failed. [`fhir/config/ChatCompletionsContentOnly.mjs`](../fhir/config/ChatCompletionsContentOnly.mjs) returns only `message.content`; the run scripts copy it to `evals/` in the clone.
 - **Ollama 0.40.16 could not load the model** ("unknown pre-tokenizer type: 'inkling2'"); 0.40.25 does.
 
 ### Extraction
@@ -167,7 +167,6 @@ The GPT-4.1 grader read about 2.3 million tokens, roughly USD 4.60. That is more
    ```sh
    git clone https://github.com/flexpa/llm-fhir-eval ~/apertus/llm-fhir-eval
    cd ~/apertus/llm-fhir-eval && git checkout 6d8d63d
-   cp ~/apertus-mac-mini/fhir/config/*.yaml evals/extraction/
    cp .env.template .env      # then set OPENAI_API_KEY for the grader
    ```
 
@@ -186,6 +185,8 @@ The GPT-4.1 grader read about 2.3 million tokens, roughly USD 4.60. That is more
    ```
 
 For Muse: create the `muse-eval` variant as shown [above](#muse-glimmer-15-30b-2026-12-24), stop the MLX servers, then `MODELS=muse fhir/run.sh` and `MODELS=muse fhir/generation/run.sh`. The run of 2026-12-24 called promptfoo directly with the same configs and options, before `muse` was added to the two scripts; the scripts themselves have not been run for Muse yet.
+
+Both run scripts copy our files into the clone before they start, so nothing has to be copied by hand: `fhir/run.sh` puts the configs from `fhir/config/` into `evals/extraction/` and the Muse provider into `evals/`, `fhir/generation/run.sh` puts its files into `evals/generation/`. They show up as untracked files in the clone.
 
 `fhir/config/` holds our providers file and the configs: `-local` runs all cases, `-local-small` the 62 small ones, `-local-large` the 10 large-record ones. The raw `results/*.json` and `*.log` files contain Flexpa's test data and are not committed.
 

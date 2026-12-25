@@ -1,8 +1,8 @@
 #!/bin/zsh
 # Flexpa LLM FHIR eval (v1 extraction) against the local Apertus (:8080), Qwen3.6 (:8081) and Qwen4 (:8086) servers.
 #   MODELS="qwen4" ./run.sh   only these models (default: qwen apertus)
-#   MODELS="muse" ./run.sh    Muse Glimmer 1.5 through Ollama (:11434, variant muse-eval, see docs/11-fhir-eval.md);
-#                             needs config/ChatCompletionsContentOnly.mjs copied to $EVAL/evals/
+#   MODELS="muse" ./run.sh    Muse Glimmer 1.5 through Ollama (:11434, variant muse-eval, see docs/11-fhir-eval.md)
+# Copies config/ into the clone first: the configs to evals/extraction/, the Muse provider to evals/.
 #   ./run.sh            needs the clone in $EVAL (see docs/11-fhir-eval.md) with OPENAI_API_KEY in its .env
 # One model and one request at a time. Small cases first, then the 10 large-record cases.
 # Server memory is sampled into results/<server>-memory.csv. If system free memory falls below
@@ -26,6 +26,10 @@ for m in $MODELS; do
   fi
   INTERVAL=5 ../pelican/memwatch.sh $pid $OUT/server-$p-memory.csv &
 done
+
+[[ -d $EVAL/evals/extraction ]] || { echo "no eval clone in $EVAL"; exit 1; }
+cp config/*.yaml $EVAL/evals/extraction/
+cp config/ChatCompletionsContentOnly.mjs $EVAL/evals/
 
 run() {  # config provider-regex name
   echo "== $3 $(date +%T)"
