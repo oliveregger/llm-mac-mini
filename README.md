@@ -10,8 +10,9 @@ Setup notes for running the quantized [Apertus 1.5](https://huggingface.co/swiss
 |---|---|---|---|---|
 | [Apertus 1.5 8B, 8-bit](https://huggingface.co/m1rkocasu/Apertus-v1.5-8B-MLX-8bit) | 8080 | `mlx_vlm.server`, launchd service `ch.apertus.mlx-server` | ~10 GB | general use, image and audio input, thinking off |
 | [Qwen3.6 35B-A3B, 4-bit](https://huggingface.co/mlx-community/Qwen3.6-35B-A3B-4bit) | 8081 | `mlx_lm.server`, started by hand ([10-tutorial-pi-qwen](docs/10-tutorial-pi-qwen.md#1-start-the-qwen-server)) | ~20 GB | coding in Pi |
+| [Parakeet v3](https://huggingface.co/mlx-community/parakeet-tdt-0.6b-v3) and [Swiss German Whisper](https://huggingface.co/Flix-AI/flix-swissgerman-full) | 8088 | `mlx_audio.server`, launchd service `ch.apertus.asr-server` ([14-speech-to-text](docs/14-speech-to-text.md)) | ~6 GB | speech to text only |
 
-Both are providers in [`pi/models.json`](pi/models.json); Apertus is Pi's default. Forcing Apertus to reason in Pi was considered and dropped ([09-pi-qwen](docs/09-pi-qwen.md#decision-no-forced-reasoning-for-apertus)).
+Apertus and Qwen3.6 are providers in [`pi/models.json`](pi/models.json); Apertus is Pi's default. Forcing Apertus to reason in Pi was considered and dropped ([09-pi-qwen](docs/09-pi-qwen.md#decision-no-forced-reasoning-for-apertus)).
 
 ## Results so far
 
@@ -56,7 +57,8 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 | 4e | Tutorial and video: coding with Pi and Qwen3.6 in herdr | [10-tutorial-pi-qwen](docs/10-tutorial-pi-qwen.md) | done |
 | 4f | Flexpa LLM FHIR eval (extraction and generation): Apertus, Qwen3.6, Qwen4, Muse | [11-fhir-eval](docs/11-fhir-eval.md) | done |
 | 4g | Pi in a Docker container, with herdr status through a relay | [12-pi-sandbox](docs/12-pi-sandbox.md) | done |
-| 4h | Web demo page for Apertus, Qwen4 and Muse; tailnet access; start at login | [13-web-demo](docs/13-web-demo.md) | done, reboot test open |
+| 4h | Web demo page for Apertus, Qwen4 and speech to text; tailnet access; start at login | [13-web-demo](docs/13-web-demo.md) | done, reboot test open |
+| 4i | Speech to text: Parakeet v3 and Swiss German Whisper on MLX | [14-speech-to-text](docs/14-speech-to-text.md) | done, real recordings not tested |
 | 5 | Measure tokens/s and memory, record results | [04-benchmarks](docs/04-benchmarks.md) | first numbers only |
 | 6 | Optional: GGUF route with llama.cpp or Ollama | [05-gguf-llama-cpp-ollama](docs/05-gguf-llama-cpp-ollama.md) | planned |
 | 7 | Optional: Apertus 1.5 70B, self-quantized to 4-bit | [06-apertus-70b](docs/06-apertus-70b.md) | planned |

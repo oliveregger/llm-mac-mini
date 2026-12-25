@@ -1,15 +1,15 @@
 # 13 Web demo page, tailnet access and start at login
 
-Status: **built on 2026-12-24**. Tested in headless Chrome and from a second Mac on the tailnet. Not tested: the microphone button, and an actual reboot.
+Status: **built on 2026-12-24**; on 2026-12-25 Muse was removed and two speech-to-text models were added. Tested in headless Chrome and from a second Mac on the tailnet. Not tested: the microphone button, and an actual reboot.
 
-A single web page that shows the three local models side by side: [`web-demo/web/index.html`](../web-demo/web/index.html), served by [`web-demo/serve.py`](../web-demo/serve.py).
+A single web page that shows the local models side by side: [`web-demo/web/index.html`](../web-demo/web/index.html), served by [`web-demo/serve.py`](../web-demo/serve.py).
 
 ## What the page does
 
 - **Compare:** one prompt to the selected models, answers streamed next to each other with time to first word, tokens and tokens/s. A Thinking switch and a max-tokens field apply to all.
-- **Voice:** record, choose an audio file or pick a sample clip, and send it to Apertus (transcribe, Standard German, summarise, which dialect, English). The browser converts any audio to 24 kHz mono WAV first.
+- **Voice:** record, choose an audio file or pick a sample clip, and send it to the selected models that take audio. Apertus gets a task (transcribe, Standard German, summarise, which dialect, English); [Parakeet and Swiss German Whisper](14-speech-to-text.md) always transcribe. The browser converts any audio to 24 kHz mono WAV first.
 - **Image:** drop a picture, scaled to at most 1280 px, and ask Apertus to describe or read it.
-- Only Apertus takes audio and images. Model pills at the top show which servers are reachable.
+- Only Apertus takes images. Model pills at the top show which servers are reachable.
 
 ## Models behind it
 
@@ -17,17 +17,11 @@ A single web page that shows the three local models side by side: [`web-demo/web
 |---|---|---|---|
 | Apertus 1.5 8B, MLX 8-bit | `mlx_vlm.server` (mlx-vlm 0.8.0) | 8080 | `/v1` |
 | Qwen4 35B-A3B, MLX 4-bit, text | `mlx_lm.server` from `.venv-qwen4` | 8086 | `/qwen4/v1` |
-| Muse Glimmer 1.5 30B, GGUF UD-Q4_K_XL | Ollama 0.40.25 | 11434 | `/demo/muse/v1` (through `serve.py`) |
+| Parakeet v3 and Swiss German Whisper, MLX | `mlx_audio.server` from `.venv-asr` | 8088 | `/demo/asr/v1` (through `serve.py`) |
 
-- **Ollama answers only requests addressed to localhost** and returns 403 for the tailnet host name. `serve.py` therefore forwards `/muse/*` to Ollama with a localhost Host header and without the browser's Origin.
-- **Muse is opt-in on the page and unloaded after each answer.** Apertus (about 10 GB), Qwen4 (about 32 GB) and Muse (about 20 GB) do not stay loaded together in 64 GB. With Muse in memory the two MLX servers took 40 to 120 s per answer; after unloading they need 20 to 35 s for the next first answer.
-- **Muse cannot switch reasoning off**, and Ollama rejects `reasoning_effort` for it. Its chat template reads the level from the system text: the page sends `Reasoning strength: 8.` (Thinking off) or `32.` (on). The page uses an Ollama variant `muse-demo` with the context cut to 16,384 tokens:
+`serve.py` forwards only the model list and the transcription endpoint of the speech server.
 
-  ```sh
-  ollama pull hf.co/unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL
-  printf 'FROM hf.co/unsloth/Muse-Glimmer-1.5-30B-GGUF:UD-Q4_K_XL\nPARAMETER num_ctx 16384\n' > Modelfile.muse
-  ollama create muse-demo -f Modelfile.muse
-  ```
+**Muse Glimmer 1.5 30B was removed on 2026-12-25**: at about 17 tokens/s it was too slow, and it did not fit in memory next to the others. Ollama is stopped and no longer starts at login; the weights (18 GB) are still on disk. The version of the page with Muse is in commit `6d8d755`; `brew services start ollama` brings the server back.
 
 ## Run it
 
@@ -35,7 +29,7 @@ A single web page that shows the three local models side by side: [`web-demo/web
 python3 web-demo/serve.py 8791      # standard library only, listens on 127.0.0.1
 ```
 
-Opened directly on port 8791 only Muse is reachable, because the Apertus and Qwen4 paths are added by Tailscale (next section).
+Opened directly on port 8791 only the speech-to-text models are reachable, because the Apertus and Qwen4 paths are added by Tailscale (next section).
 
 ## Tailnet access
 
@@ -44,7 +38,7 @@ Opened directly on port 8791 only Muse is reachable, because the Apertus and Qwe
 ```sh
 tailscale serve --bg 8080                               # /      -> Apertus
 tailscale serve --bg --set-path /qwen4 8086             # /qwen4 -> Qwen4
-tailscale serve --bg --set-path /demo 8791              # /demo  -> the page and Muse
+tailscale serve --bg --set-path /demo 8791              # /demo  -> the page and speech to text
 ```
 
 - The page is then at `https://<machine>.<tailnet>.ts.net/demo`, and Apertus is an OpenAI-compatible endpoint at `https://<machine>.<tailnet>.ts.net/v1` for other machines on the tailnet. The first request takes a few seconds while the certificate is issued.
@@ -53,14 +47,14 @@ tailscale serve --bg --set-path /demo 8791              # /demo  -> the page and
 
 ## Start at login
 
-Four services come back after a restart: three LaunchAgents in `~/Library/LaunchAgents` and Ollama through Homebrew. The machine logs in automatically, FileVault is off and `tailscaled` runs as a system daemon, so the Tailscale paths return too.
+Four services come back after a restart, all LaunchAgents in `~/Library/LaunchAgents`. The machine logs in automatically, FileVault is off and `tailscaled` runs as a system daemon, so the Tailscale paths return too.
 
 | Service | Label | File |
 |---|---|---|
 | Apertus | `ch.apertus.mlx-server` | [`launchd/ch.apertus.mlx-server.plist`](../launchd/ch.apertus.mlx-server.plist) |
 | Qwen4 | `ch.apertus.qwen4-server` | [`launchd/ch.apertus.qwen4-server.plist`](../launchd/ch.apertus.qwen4-server.plist) |
 | Demo page | `ch.apertus.demo-web` | [`launchd/ch.apertus.demo-web.plist`](../launchd/ch.apertus.demo-web.plist) |
-| Ollama | `sh.brew.ollama` | `brew services start ollama` |
+| Speech to text | `ch.apertus.asr-server` | [`launchd/ch.apertus.asr-server.plist`](../launchd/ch.apertus.asr-server.plist) |
 
 ```sh
 cp launchd/*.plist ~/Library/LaunchAgents/
@@ -78,7 +72,7 @@ The repository contains one clip, `de.wav`, Standard German spoken by the macOS 
 ## What was checked
 
 - Page renders without script errors; the pills show the right state.
-- Compare: Apertus about 34 tokens/s, Qwen4 about 62 tokens/s, Muse about 17 tokens/s.
-- Voice: the Standard German sample is transcribed in 1.6 s and shown with its reference.
+- Compare: Apertus about 34 tokens/s, Qwen4 about 62 tokens/s.
+- Voice: the Standard German sample is transcribed by Apertus in 1.6 s and shown with its reference. On 2026-12-25 a dialect sample through all three audio models and a 577 s M4A file through Parakeet (4.5 s) worked in headless Chrome.
 - Image input was checked through the API only, not through the page.
 - Streaming and Thinking on/off work for Apertus and Qwen4 through the tailnet name.

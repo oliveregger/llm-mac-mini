@@ -96,7 +96,7 @@
     <div class="row" id="examples"></div>
     <div class="row">
       <button class="btn primary" id="run">Ask selected models</button>
-      <span class="hint">Models answer one after another, so the speed figures are not distorted by sharing the GPU. Muse is off by default: with it, three models compete for 64 GB, and the next answers of the other two start slowly.</span>
+      <span class="hint">Models answer one after another, so the speed figures are not distorted by sharing the GPU. The speech-to-text models only take part in the Voice tab.</span>
     </div>
     <div class="grid" id="compareOut"></div>
   </section>
@@ -114,8 +114,8 @@
         <div class="hint" id="clipInfo">Record something, choose an audio file, or pick a sample clip.</div>
         <div class="row" id="tasks" style="margin-top:14px"></div>
         <textarea id="voicePrompt" rows="2"></textarea>
-        <div class="row"><button class="btn primary" id="runVoice" disabled>Send to Apertus</button></div>
-        <p class="hint">Only Apertus 1.5 takes audio. The clip is converted to 24 kHz mono in the browser and sent as one request; about 40 tokens per second of audio.</p>
+        <div class="row"><button class="btn primary" id="runVoice" disabled>Send to selected models</button></div>
+        <p class="hint">Goes to the models ticked at the top that take audio: Apertus, Parakeet and Swiss German Whisper. The task and text above apply to Apertus only; the other two always transcribe. The clip is converted to 24 kHz mono in the browser.</p>
       </div>
       <div class="grid" id="voiceOut" style="margin-top:0"></div>
     </div>
@@ -147,12 +147,11 @@ const MODELS = [
   { id: 'qwen4', name: 'Qwen4 35B', sub: 'Alibaba · text · MLX 4-bit',
     base: '/qwen4/v1', model: 'mlx-community/Qwen4-35B-A3B-4bit-text',
     extra: think => ({ chat_template_kwargs: { enable_thinking: think } }) },
-  // Muse cannot switch reasoning off, only down; its chat template reads the level from the system text.
-  { id: 'muse', name: 'Muse Glimmer 1.5 30B', sub: 'Meta · text · GGUF Q4 via Ollama · always reasons a little',
-    base: ROOT + 'muse/v1', model: 'muse-demo',
-    extra: () => ({}), system: think => `Reasoning strength: ${think ? 32 : 8}.`, optional: true,
-    // Three models do not fit in memory at once: free Muse again as soon as it has answered.
-    unload: () => fetch(ROOT + 'muse/api/generate', { method: 'POST', body: JSON.stringify({ model: 'muse-demo', keep_alive: 0 }) }).catch(() => {}) },
+  // Speech-to-text only: no prompt and no chat, a file upload to /audio/transcriptions instead.
+  { id: 'parakeet', name: 'Parakeet v3', sub: 'NVIDIA · speech to text · 25 European languages · MLX',
+    base: ROOT + 'asr/v1', model: 'mlx-community/parakeet-tdt-0.6b-v3', asr: true },
+  { id: 'flix', name: 'Swiss German Whisper', sub: 'Flix-AI · speech to text · dialect to Standard German · MLX',
+    base: ROOT + 'asr/v1', model: 'Flix-AI/flix-swissgerman-full', asr: true, language: 'de' },
 ];
 const EXAMPLES = [
   'Erkläre in drei Sätzen, was das Matterhorn ist.',
@@ -181,7 +180,7 @@ let abort = null;
 // ---- header: model pills with availability -----------------------------------------------------
 for (const m of MODELS) {
   const p = el('label', 'pill');
-  m.check = el('input'); m.check.type = 'checkbox'; m.check.checked = !m.optional;
+  m.check = el('input'); m.check.type = 'checkbox'; m.check.checked = true;
   m.dot = el('span', 'dot');
   const txt = el('span'); txt.append(el('span', null, m.name + ' '), el('small', null, m.sub));
   p.append(m.check, m.dot, txt); $('pills').append(p);
@@ -219,7 +218,7 @@ async function ask(m, content, ui, signal) {
   const think = $('think').checked;
   const body = { model: m.model, stream: true, stream_options: { include_usage: true },
                  max_tokens: parseInt($('maxtok').value) || 800, temperature: 0.7,
-                 messages: [...(m.system ? [{ role: 'system', content: m.system(think) }] : []), { role: 'user', content }],
+                 messages: [{ role: 'user', content }],
                  ...m.extra(think) };
   const t0 = performance.now(); let tFirst = null, chunks = 0, usage = null, buf = '';
   const show = done => {
@@ -259,6 +258,23 @@ async function ask(m, content, ui, signal) {
     ui.out.append(el('div', 'err', e.name === 'AbortError' ? 'Stopped.' : String(e.message || e)));
   } finally { clearInterval(timer); }
 }
+async function transcribe(m, ui, signal) {
+  const form = new FormData(), seconds = clip.seconds;
+  form.append('file', clip.blob, 'clip.wav'); form.append('model', m.model); form.append('response_format', 'json');
+  form.append('chunk_duration', '120'); // Parakeet: the default of 30 s garbles more words at the joins
+  if (m.language) form.append('language', m.language);
+  const t0 = performance.now(), took = () => (performance.now() - t0) / 1000;
+  const timer = setInterval(() => { ui.stats.textContent = `transcribing… ${took().toFixed(1)} s`; }, 200);
+  try {
+    const r = await fetch(m.base + '/audio/transcriptions', { method: 'POST', signal, body: form });
+    if (!r.ok) throw new Error(`HTTP ${r.status}: ${(await r.text()).slice(0, 400)}`);
+    ui.out.textContent = (await r.json()).text || '(no speech recognised)';
+    ui.stats.textContent = `total ${took().toFixed(2)} s · ${(seconds / took()).toFixed(0)}× real time`;
+  } catch (e) {
+    ui.stats.textContent = '';
+    ui.out.append(el('div', 'err', e.name === 'AbortError' ? 'Stopped.' : String(e.message || e)));
+  } finally { clearInterval(timer); }
+}
 async function runAll(parent, models, content, after) {
   if (abort) return;
   parent.replaceChildren(); abort = new AbortController(); $('stop').disabled = false;
@@ -266,8 +282,7 @@ async function runAll(parent, models, content, after) {
   for (const [m, ui] of jobs) {
     if (abort.signal.aborted) { ui.stats.textContent = 'skipped'; continue; }
     $('busy').textContent = `${m.name} is answering…`;
-    await ask(m, content, ui, abort.signal);
-    await m.unload?.();
+    await (m.asr ? transcribe(m, ui, abort.signal) : ask(m, content, ui, abort.signal));
     after?.(ui);
   }
   $('busy').textContent = ''; $('stop').disabled = true; abort = null;
@@ -281,7 +296,7 @@ for (const ex of EXAMPLES) {
 }
 $('prompt').value = EXAMPLES[0];
 $('run').onclick = () => {
-  const text = $('prompt').value.trim(), models = MODELS.filter(m => m.check.checked);
+  const text = $('prompt').value.trim(), models = MODELS.filter(m => m.check.checked && !m.asr);
   if (!text || !models.length) return;
   runAll($('compareOut'), models, text);
 };
@@ -304,12 +319,13 @@ async function toWav24k(arrayBuffer) {
   for (let i = 0; i < pcm.length; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, pcm[i])) * 32767, true);
   return { bytes, seconds: decoded.duration };
 }
-let clip = null; // { b64, seconds, ref }
+let clip = null; // { b64, blob, seconds, ref }
 async function setClip(arrayBuffer, label, ref) {
   try {
     const { bytes, seconds } = await toWav24k(arrayBuffer);
-    clip = { b64: b64(bytes), seconds, ref };
-    $('player').src = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' })); $('player').hidden = false;
+    const blob = new Blob([bytes], { type: 'audio/wav' });
+    clip = { b64: b64(bytes), blob, seconds, ref };
+    $('player').src = URL.createObjectURL(blob); $('player').hidden = false;
     $('clipInfo').textContent = `${label} · ${seconds.toFixed(1)} s · about ${Math.round(seconds * 40)} audio tokens`;
     $('runVoice').disabled = false;
   } catch (e) { $('clipInfo').textContent = 'Could not read that audio: ' + (e.message || e); }
@@ -350,7 +366,9 @@ function taskChips(holder, tasks, target) {
 taskChips($('tasks'), VOICE_TASKS, $('voicePrompt'));
 $('runVoice').onclick = () => {
   if (!clip) return; const ref = clip.ref;
-  runAll($('voiceOut'), [MODELS[0]], [
+  const models = MODELS.filter(m => m.check.checked && (m.media || m.asr));
+  if (!models.length) { $('clipInfo').textContent = 'Tick at least one model that takes audio at the top.'; return; }
+  runAll($('voiceOut'), models, [
     { type: 'input_audio', input_audio: { data: clip.b64, format: 'wav' } },
     { type: 'text', text: $('voicePrompt').value.trim() }], ui => {
       if (!ref) return;

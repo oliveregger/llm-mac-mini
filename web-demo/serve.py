@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Serve the demo page, and pass /muse/* on to the local Ollama server.
+"""Serve the demo page, and pass /asr/* on to the local speech-to-text server (mlx-audio).
 
-Ollama only answers requests addressed to localhost, so a request arriving under the tailnet
-name is refused. This forwards it with a localhost Host header and without the browser's Origin,
-streaming the answer back as it arrives. Standard library only; listens on 127.0.0.1.
+Only the model list and the transcription endpoint are forwarded; mlx-audio's other endpoints
+(speech synthesis, loading and removing models) stay local. Standard library only; listens on
+127.0.0.1.
 """
 import http.client
 import sys
@@ -13,17 +13,22 @@ from pathlib import Path
 
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8791
 WEB = Path(__file__).resolve().parent / "web"
-OLLAMA = ("127.0.0.1", 11434)
-PREFIX = "/muse/"
+ASR = ("127.0.0.1", 8088)
+PREFIX = "/asr/"
+ALLOWED = {("GET", "/asr/v1/models"), ("POST", "/asr/v1/audio/transcriptions")}
 DROP = {"host", "origin", "referer", "connection", "accept-encoding", "content-length"}
 
 
 class Handler(SimpleHTTPRequestHandler):
     def _proxy(self):
+        if (self.command, self.path.split("?")[0]) not in ALLOWED:
+            self.close_connection = True  # the request body, if any, is not read
+            self.send_error(404)
+            return
         length = int(self.headers.get("Content-Length") or 0)
         body = self.rfile.read(length) if length else None
         headers = {k: v for k, v in self.headers.items() if k.lower() not in DROP}
-        upstream = http.client.HTTPConnection(*OLLAMA, timeout=600)
+        upstream = http.client.HTTPConnection(*ASR, timeout=1800)
         try:
             upstream.request(self.command, self.path[len(PREFIX) - 1:], body=body, headers=headers)
             answer = upstream.getresponse()
@@ -43,7 +48,7 @@ class Handler(SimpleHTTPRequestHandler):
             pass  # the browser stopped the request
         except OSError as error:
             try:
-                self.send_error(502, f"Ollama is not reachable: {error}")
+                self.send_error(502, f"The speech-to-text server is not reachable: {error}")
             except OSError:
                 pass
         finally:
