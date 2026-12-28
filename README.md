@@ -59,6 +59,7 @@ Details and alternatives: [docs/01-model-selection.md](docs/01-model-selection.m
 | 4g | Pi in a Docker container, with herdr status through a relay | [12-pi-sandbox](docs/12-pi-sandbox.md) | done |
 | 4h | Web demo page for Apertus, Qwen4 and speech to text; tailnet access; start at login | [13-web-demo](docs/13-web-demo.md) | done, reboot test open |
 | 4i | Speech to text: Parakeet v3 and Swiss German Whisper on MLX | [14-speech-to-text](docs/14-speech-to-text.md) | done, real recordings not tested |
+| 4j | Meeting summaries for Anarlog: Qwen4 vs Apertus | [15-meeting-summaries](docs/15-meeting-summaries.md) | server side tested |
 | 5 | Measure tokens/s and memory, record results | [04-benchmarks](docs/04-benchmarks.md) | first numbers only |
 | 6 | Optional: GGUF route with llama.cpp or Ollama | [05-gguf-llama-cpp-ollama](docs/05-gguf-llama-cpp-ollama.md) | planned |
 | 7 | Optional: Apertus 1.5 70B, self-quantized to 4-bit | [06-apertus-70b](docs/06-apertus-70b.md) | planned |

@@ -15,6 +15,10 @@
     <string>8086</string>
     <string>--prompt-cache-size</string>
     <string>1</string>
+    <string>--max-tokens</string>
+    <string>8192</string>
+    <string>--chat-template-args</string>
+    <string>{"enable_thinking": false}</string>
   </array>
   <key>EnvironmentVariables</key>
   <dict>
