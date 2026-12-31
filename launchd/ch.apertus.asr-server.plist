@@ -18,6 +18,9 @@
   <dict>
     <key>HF_HUB_OFFLINE</key>
     <string>1</string>
+    <!-- ffmpeg decodes WebM/MP4/M4A; launchd's default PATH has no Homebrew -->
+    <key>PATH</key>
+    <string>/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
   </dict>
   <key>WorkingDirectory</key>
   <string>/Users/oegger/apertus</string>

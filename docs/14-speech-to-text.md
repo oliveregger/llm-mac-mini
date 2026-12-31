@@ -45,7 +45,7 @@ curl http://127.0.0.1:8088/v1/audio/transcriptions \
 
 - From the tailnet: `https://<machine>.<tailnet>.ts.net/demo/asr/v1/audio/transcriptions`. `serve.py` forwards only this endpoint and `/v1/models`.
 - Always pass `response_format`; mlx-audio's default is line-delimited JSON, which OpenAI clients do not expect.
-- WAV and M4A were tested.
+- WAV, M4A, MP4 and WebM/Opus (what phones record) were tested. Everything except WAV needs `ffmpeg`, and launchd's default `PATH` does not include Homebrew, so the LaunchAgent sets `PATH`. Without it those uploads fail with HTTP 500 and "ffmpeg not found" in the log.
 - `/v1/models` lists only models already loaded, so it is empty after a restart. A model loads on its first request.
 
 ## Measured on 2026-12-25
